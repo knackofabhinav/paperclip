@@ -1,0 +1,1013 @@
+server/src/__tests__/issues-service.test.ts
+  690bcc9 317-428
+server/src/services/issues.ts
+  690bcc9 881-889
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "base_commit_sha": "da61829bf02d4333fff265d21804811daf605df9",
+  "prompts": {
+    "690bcc9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a46aab9a-ca6b-4966-afc9-120528f62080",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "Abhinav Patel <66178038+knackofabhinav@users.noreply.github.com>",
+      "messages": [
+        {
+          "type": "user",
+          "text": "Lets work on this repo open issues https://github.com/paperclipai/paperclip/issues find one to work on",
+          "timestamp": "2026-03-29T19:04:45.885Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "gh issue list --repo paperclipai/paperclip --state open --limit 20",
+            "description": "List open issues from the repo"
+          },
+          "timestamp": "2026-03-29T19:04:50.047Z"
+        },
+        {
+          "type": "user",
+          "text": "2096\tOPEN\tCompany delete fails with FK constraint violations on tables added after initial implementation\t\t2026-03-29T18:41:01Z\n2092\tOPEN\tfeat: Add GitHub Copilot CLI adapter (copilot_local)\t\t2026-03-29T18:33:09Z\n2091\tOPEN\tAdd Claude Code CLI provider to promptfoo evals\t\t2026-03-29T18:18:01Z\n2088\tOPEN\tcodex_local resume can fail with 'no rollout found' after adapter/session mismatch\t\t2026-03-29T18:09:07Z\n2087\tOPEN\tTask assigned to sub-agent fails\t\t2026-03-29T17:43:11Z\n2084\tOPEN\tFeature Request: `paperclip-directory` skill for dynamic org lookup\t\t2026-03-29T16:48:36Z\n2080\tOPEN\tOnboardingWizard: clicking Agent tab directly skips company creation, model list empty\t\t2026-03-29T16:27:26Z\n2078\tOPEN\tFeature Request: Dependencies on issues\t\t2026-03-29T16:35:14Z\n2076\tOPEN\tFeature Request: Internationalization (i18n) Support\t\t2026-03-29T16:08:02Z\n2075\tOPEN\t[Windows] Korean/CJK characters corrupted when agents POST JSON via curl -d on CP949 system locale\t\t2026-03-29T16:04:15Z\n2068\tOPEN\tInstructions UI: entry file (AGENTS.md) shows empty content and has no Save button\t\t2026-03-29T17:18:00Z\n2064\tOPEN\tBug: Cannot create subtask in single API call — requires separate create + PATCH\t\t2026-03-29T14:52:05Z\n2063\tOPEN\tBUG: Sub-agents cannot post comments on subtickets — \"Agent run id required\"\t\t2026-03-29T14:59:40Z\n2060\tOPEN\tSKILL.md truncation: Codex agents read only first ~220 lines, missing critical content\t\t2026-03-29T14:13:00Z\n2059\tOPEN\tpara-memory-files: daily notes dedup rule missing — duplicate entries bloat agent input tokens\t\t2026-03-29T14:12:56Z\n2057\tOPEN\tWindows ESM path bug in plugin-loader: bare paths fail in import() and --import flag\t\t2026-03-29T13:40:43Z\n2056\tOPEN\tFeature Request: Show agent name + role in all dropdowns and agent selectors\t\t2026-03-29T13:31:21Z\n2054\tOPEN\tAgent resumes wrong session when triggered via issue comment — pulls stale context from different issue\t\t2026-03-29T12:57:57Z\n2051\tOPEN\t[Bug] paperclipai agent local-cli` should configure the adapter. RIght now it returns with exit 0 but critical OpenCLaw adapter settings are not set, resulting in a NON FUNCTUIONAL agent.\t\t2026-03-29T12:09:56Z\n2041\tOPEN\tRequest: write access for twomo-debug (active contributor)\t\t2026-03-29T11:11:13Z",
+          "timestamp": "2026-03-29T19:04:52.556Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Here are the open issues. Let me get more details on a few that look like good candidates — bugs with clear scope that we can fix.",
+          "timestamp": "2026-03-29T19:04:56.035Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "gh issue view 2096 --repo paperclipai/paperclip",
+            "description": "View FK constraint issue details"
+          },
+          "timestamp": "2026-03-29T19:04:56.835Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "gh issue view 2068 --repo paperclipai/paperclip",
+            "description": "View Instructions UI issue details"
+          },
+          "timestamp": "2026-03-29T19:04:57.343Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "gh issue view 2064 --repo paperclipai/paperclip",
+            "description": "View subtask API issue details"
+          },
+          "timestamp": "2026-03-29T19:04:57.879Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "gh issue view 2080 --repo paperclipai/paperclip",
+            "description": "View onboarding wizard issue details"
+          },
+          "timestamp": "2026-03-29T19:04:58.351Z"
+        },
+        {
+          "type": "user",
+          "text": "title:\tCompany delete fails with FK constraint violations on tables added after initial implementation\nstate:\tOPEN\nauthor:\tiam-dev\nlabels:\t\ncomments:\t0\nassignees:\t\nprojects:\t\nmilestone:\t\nnumber:\t2096\n--\n## Bug Description\n\nDeleting a company via `DELETE /api/companies/:id` fails with foreign key constraint violations when the company has related data in tables that were added after the original `remove()` implementation.\n\n## Root Cause\n\nThe `companyService.remove()` method in `server/src/services/companies.ts` only deletes from ~10 child tables, but the schema has grown to 30+ tables with `companyId` foreign keys. The missing tables include:\n\n- **Issue-related**: `issueApprovals`, `issueAttachments`, `issueDocuments`, `issueLabels`, `issueReadStates`, `issueWorkProducts`, `issueInboxArchives`\n- **Document-related**: `documents`, `documentRevisions`\n- **Workspace-related**: `executionWorkspaces`, `workspaceOperations`, `workspaceRuntimeServices`\n- **Agent-related**: `agentConfigRevisions`\n- **Project-related**: `projectGoals`, `projectWorkspaces`\n- **Budget/Routine-related**: `budgetPolicies`, `budgetIncidents`, `routines`, `routineTriggers`, `routineRuns`\n- **Other**: `companySkills`, `pluginCompanySettings`, `labels`\n\n## Steps to Reproduce\n\n1. Create a company\n2. Create agents, issues, labels, or any data in the newer tables\n3. Attempt to delete the company\n4. Observe FK constraint violation error\n\n## Expected Behavior\n\nCompany and all related data should be deleted cleanly in a single transaction.\n\n## Impact\n\nAny company with non-trivial data cannot be deleted, which blocks cleanup and testing workflows.",
+          "timestamp": "2026-03-29T19:05:02.345Z"
+        },
+        {
+          "type": "user",
+          "text": "title:\tInstructions UI: entry file (AGENTS.md) shows empty content and has no Save button\nstate:\tOPEN\nauthor:\ttesterrrank2\nlabels:\t\ncomments:\t1\nassignees:\t\nprojects:\t\nmilestone:\t\nnumber:\t2068\n--\n## Description\n\nThe Instructions tab entry file (AGENTS.md marked as ENTRY) shows empty content in the editor even when the file has content on disk and via the API. Non-entry files (e.g., HEARTBEAT.md) display correctly.\n\nAdditionally, the entry file editor has no Save button — you can type in the editor but cannot persist changes via the UI.\n\n## Steps to Reproduce\n\n1. Create an agent with `instructionsBundleMode: \"managed\"` and `instructionsEntryFile: \"AGENTS.md\"`\n2. Write content to AGENTS.md via the API: `PUT /api/agents/{id}/instructions-bundle/file` with `{\"path\": \"AGENTS.md\", \"content\": \"...\"}`\n3. Verify content exists: `GET /api/agents/{id}/instructions-bundle/file?path=AGENTS.md` returns full content\n4. Open the agent in the web UI → Instructions tab → click AGENTS.md\n5. Editor shows empty (or just `# Agent instructions` placeholder)\n6. No Save button appears even when typing in the editor\n\n## Expected Behavior\n\n- Entry file should display the content returned by the API\n- Entry file editor should have a Save button like non-entry files\n\n## Actual Behavior\n\n- Entry file shows empty\n- No Save button available\n- Non-entry files (HEARTBEAT.md) work correctly — display content and have Save\n\n## Environment\n\n- Paperclip v0.3.1\n- `local_trusted` mode\n- Tested with `codex_local` and `cursor` adapter types\n- Tested in multiple browsers including incognito\n\n## Notes\n\n- The API returns correct content for all files\n- Agents receive the correct instructions during heartbeat execution (verified through successful task completion)\n- This is UI-only — does not affect agent runtime behavior",
+          "timestamp": "2026-03-29T19:05:03.576Z"
+        },
+        {
+          "type": "user",
+          "text": "title:\tBug: Cannot create subtask in single API call — requires separate create + PATCH\nstate:\tOPEN\nauthor:\tttomiczek\nlabels:\t\ncomments:\t0\nassignees:\t\nprojects:\t\nmilestone:\t\nnumber:\t2064\n--\n1: When an agent creates a subtask via POST /api/companies/:companyId/issues, setting parentId on the initial create request is silently ignored or rejected. The agent must first POST the issue, then separately PATCH it to set parentId. This forces two round-trips per subtask and slows down task decomposition significantly.\n\nImpact:\n\nAgents creating multiple subtasks at once (e.g., 5-10 subtasks) must make 10-20 API calls instead of 5-10\nIncreases the window for partial failures during task breakdown\nInefficient for agents working with limited heartbeat windows\nInconsistent with the create schema, which already includes parentId as an optional field\nRoot Cause:\nLikely a validation or processing step that strips parentId on create, or the UI/skill workflow being overly cautious rather than an actual schema restriction. The createIssueSchema includes parentId as a valid field.\n\nSuggested Fix:\n\nAudit POST /api/companies/:companyId/issues to ensure parentId is accepted and processed on initial create\nAdd parentId to the create call in the paperclip skill's delegation step\nIf there's a business rule preventing parent assignment on create, surface the error explicitly rather than silently ignoring",
+          "timestamp": "2026-03-29T19:05:04.833Z"
+        },
+        {
+          "type": "user",
+          "text": "title:\tOnboardingWizard: clicking Agent tab directly skips company creation, model list empty\nstate:\tOPEN\nauthor:\tzecty6\nlabels:\t\ncomments:\t0\nassignees:\t\nprojects:\t\nmilestone:\t\nnumber:\t2080\n--\n## Description\n\nIn the onboarding wizard, if the user clicks the **Agent** tab at the top (step 2) instead of clicking the **Next** button after filling in the company name, the company is not created. This causes `createdCompanyId` to remain `null`, which disables the adapter models query:\n\n```typescript\nenabled: Boolean(createdCompanyId) && effectiveOnboardingOpen && step === 2\n```\n\nAs a result, the model dropdown is empty for all adapter types — not just a specific adapter.\n\n## Steps to reproduce\n\n1. Open Paperclip with no companies (fresh instance)\n2. Onboarding wizard appears at step 1 (Company)\n3. Fill in a company name\n4. Instead of clicking **Next**, click the **Agent** tab at the top\n5. Select any adapter (e.g., Claude Code, Codex, GitHub Copilot)\n6. Click the Model dropdown\n\n**Expected:** Model list is populated\n**Actual:** Model dropdown is empty (no models, no \"Default\" option)\n\n## Root cause\n\nThe \"Next\" button at step 1 triggers company creation via API AND advances to step 2. The tab click only advances to step 2 without creating the company. Since the models endpoint requires a company ID (`/companies/:companyId/adapters/:type/models`), the query never fires.\n\n## Suggested fix\n\nEither:\n1. Trigger company creation when the Agent tab is clicked (if not already created)\n2. Disable the Agent/Task/Launch tabs until step 1 completes via the Next button\n3. Decouple the models query from companyId (the models endpoint doesn't use company-specific data)\n\nFound during development of the copilot_local adapter, but affects all adapters.",
+          "timestamp": "2026-03-29T19:05:06.592Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Here are 4 well-scoped issues worth tackling:\n\n| # | Issue | Type | Complexity |\n|---|-------|------|-----------|\n| **2096** | Company delete fails with FK constraint violations — `remove()` only handles ~10 tables but schema has 30+ | Backend/DB | Medium — add missing deletes in correct order |\n| **2080** | OnboardingWizard: clicking Agent tab skips company creation, model list empty | Frontend | Low-Medium — guard tab navigation or trigger company create |\n| **2068** | Instructions UI: entry file shows empty content, no Save button | Frontend | Medium — UI-only, clear repro |\n| **2064** | Subtask `parentId` silently ignored on POST create — requires extra PATCH | Backend/API | Low — likely a validation/stripping issue |\n\n**My recommendation: #2064** — it's a clean API bug with a clear root cause (parentId being stripped/ignored on create despite being in the schema). Small blast radius, high agent productivity impact, and we can verify the fix easily.\n\nWant to go with #2064, or prefer a different one?",
+          "timestamp": "2026-03-29T19:05:18.261Z"
+        },
+        {
+          "type": "user",
+          "text": "lets do 2064",
+          "timestamp": "2026-03-29T19:05:29.079Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Let me explore the codebase to find the relevant code for this issue.",
+          "timestamp": "2026-03-29T19:05:34.209Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "ls /Users/abhinavpatel/Sites/os",
+            "description": "Check repo contents"
+          },
+          "timestamp": "2026-03-29T19:05:34.749Z"
+        },
+        {
+          "type": "user",
+          "text": "(Bash completed with no output)",
+          "timestamp": "2026-03-29T19:05:34.814Z"
+        },
+        {
+          "type": "assistant",
+          "text": "The directory is empty — we need to clone the repo first.",
+          "timestamp": "2026-03-29T19:05:38.205Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "gh repo clone paperclipai/paperclip /Users/abhinavpatel/Sites/os -- --depth=1",
+            "description": "Clone the paperclip repo",
+            "timeout": 120000
+          },
+          "timestamp": "2026-03-29T19:05:39.557Z"
+        },
+        {
+          "type": "user",
+          "text": "Exit code 1\nfatal: destination path '/Users/abhinavpatel/Sites/os' already exists and is not an empty directory.\nfailed to run git: exit status 128",
+          "timestamp": "2026-03-29T19:05:42.424Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "ls -la /Users/abhinavpatel/Sites/os/",
+            "description": "Check what's in the directory"
+          },
+          "timestamp": "2026-03-29T19:05:45.802Z"
+        },
+        {
+          "type": "user",
+          "text": "total 0\ndrwxr-xr-x@  3 abhinavpatel  staff   96 30 Mar 00:35 .\ndrwxr-xr-x  15 abhinavpatel  staff  480 30 Mar 00:34 ..\ndrwxr-xr-x@  3 abhinavpatel  staff   96 30 Mar 00:35 .claude",
+          "timestamp": "2026-03-29T19:05:45.842Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "git clone https://github.com/paperclipai/paperclip.git . --depth=1 2>&1 || (git init && git remote add origin https://github.com/paperclipai/paperclip.git && git fetch --depth=1 origin main && git checkout FETCH_HEAD -b main)",
+            "description": "Clone repo into existing directory",
+            "timeout": 120000
+          },
+          "timestamp": "2026-03-29T19:05:52.164Z"
+        },
+        {
+          "type": "user",
+          "text": "Exit code 128\nfatal: destination path '.' already exists and is not an empty directory.\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nInitialized empty Git repository in /Users/abhinavpatel/Sites/os/.git/\nfatal: couldn't find remote ref main",
+          "timestamp": "2026-03-29T19:06:01.107Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "git remote -v && git ls-remote --heads origin 2>&1 | head -20",
+            "description": "Check remote and branches",
+            "timeout": 30000
+          },
+          "timestamp": "2026-03-29T19:06:08.047Z"
+        },
+        {
+          "type": "user",
+          "text": "origin\thttps://github.com/paperclipai/paperclip.git (fetch)\norigin\thttps://github.com/paperclipai/paperclip.git (push)\n2e563ccd50213b89c91e025b67bcad8150f2b953\trefs/heads/PAP-878-create-a-mine-tab-in-inbox\ncaef115b9551c02fb4476229175109db01cc41f2\trefs/heads/chore/refresh-lockfile\nfbf9d5714f16891d9ec8a3842da8ff4e04776248\trefs/heads/codex/pr-report-skill\ndb81a0638671e1b0f95d4011b45c505dd0d485bf\trefs/heads/docs/agent-evals-framework-plan\n49fa6c8b6c2076fdaabe35ecd90bab6c15401a98\trefs/heads/docs/board-operator-delegation\n52b12784a04706efce9a6013bc7f665126c849b2\trefs/heads/docs/maintenance-20260316\n712ccc802f4e159a0636ff5057eb1741be47506b\trefs/heads/docs/maintenance-20260326\n844b6dfd705af251ee54e8ce16c5647415d76a2d\trefs/heads/docs/maintenance-20260326-public\n11ff24cd224a0dcd66aa45b2dddf0bcff0c00036\trefs/heads/docs/maintenance-20260327-public\n627a4d7995c8b71c7305572735547b0856deab78\trefs/heads/docs/maintenance-20260328-public\ne2f02415332bd2d1ea8736132143e6a908066975\trefs/heads/docs/organize-and-date-plans\n2c5e48993df072c1874de9d71066a1197123d9e2\trefs/heads/docs/product-and-features-plan\n84ef17bf85c94366f0f531455ae5586e7e9a2d69\trefs/heads/dotta\n65779cd894356b5134b787da187f74d6865629ad\trefs/heads/dotta-march-17-updates\n1c7a8246b5217314a74a70fd43da4b76e36c5865\trefs/heads/dotta-memory-and-prompts\n8360b2e3e3764f1fb65e839f09b880761d5518ac\trefs/heads/dotta-releases\nc5cc191a08fbd9da2e1b68b525ffd48c14160bc0\trefs/heads/dotta-sunday-ui-updates\na82f9ec7eb3347ad68ca7dfe36874ced784121c1\trefs/heads/feat/PAPA-16-idle-timeout-reaper\n4ad92799e154d15f755ddf90f4d438d2592e94c1\trefs/heads/feat/adapter-billing-mode-override\nd388255e6672d9a0ff74c672ec143912ac27047a\trefs/heads/feat/worktree-and-routing-polish",
+          "timestamp": "2026-03-29T19:06:08.955Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "git fetch --depth=1 origin dotta && git checkout FETCH_HEAD -b main",
+            "description": "Fetch default branch",
+            "timeout": 60000
+          },
+          "timestamp": "2026-03-29T19:06:12.308Z"
+        },
+        {
+          "type": "user",
+          "text": "From https://github.com/paperclipai/paperclip\n * branch            dotta      -> FETCH_HEAD\n * [new branch]      dotta      -> origin/dotta\nSwitched to a new branch 'main'",
+          "timestamp": "2026-03-29T19:06:15.633Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "gh repo view paperclipai/paperclip --json defaultBranchRef -q '.defaultBranchRef.name'",
+            "description": "Check default branch name"
+          },
+          "timestamp": "2026-03-29T19:06:20.517Z"
+        },
+        {
+          "type": "user",
+          "text": "master",
+          "timestamp": "2026-03-29T19:06:22.470Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "git checkout -B main && git fetch --depth=1 origin master && git reset --hard FETCH_HEAD",
+            "description": "Switch to master branch",
+            "timeout": 60000
+          },
+          "timestamp": "2026-03-29T19:06:25.497Z"
+        },
+        {
+          "type": "user",
+          "text": "Reset branch 'main'\nFrom https://github.com/paperclipai/paperclip\n * branch            master     -> FETCH_HEAD\n * [new branch]      master     -> origin/master\nHEAD is now at 6a72faf Merge pull request #1949 from vanductai/fix/dev-watch-tsx-cli-path",
+          "timestamp": "2026-03-29T19:06:28.936Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Good, now let me find the relevant issue creation code.",
+          "timestamp": "2026-03-29T19:06:32.141Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Agent",
+          "input": {
+            "description": "Find parentId issue creation code",
+            "prompt": "Explore the paperclip codebase at /Users/abhinavpatel/Sites/os to find all code related to issue #2064: \"Cannot create subtask in single API call — requires separate create + PATCH because parentId is silently ignored on POST create.\"\n\nFind with medium thoroughness:\n1. The POST /api/companies/:companyId/issues route handler\n2. The issue creation service method (likely in server/src/services/)\n3. The createIssueSchema validation schema\n4. Any place where parentId might be stripped, ignored, or not processed during issue creation\n5. The PATCH endpoint that does handle parentId (for comparison)\n\nReturn file paths, line numbers, and relevant code snippets.",
+            "subagent_type": "Explore"
+          },
+          "timestamp": "2026-03-29T19:06:36.730Z"
+        },
+        {
+          "type": "assistant",
+          "text": "The agent's analysis mentions Zod stripping, but if `parentId` is declared in the schema, Zod wouldn't strip it. Let me read the actual code to verify the real root cause.",
+          "timestamp": "2026-03-29T19:08:18.167Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/packages/shared/src/validators/issue.ts"
+          },
+          "timestamp": "2026-03-29T19:08:18.633Z"
+        },
+        {
+          "type": "user",
+          "text": "1\timport { z } from \"zod\";\n2\timport { ISSUE_PRIORITIES, ISSUE_STATUSES } from \"../constants.js\";\n3\t\n4\tconst executionWorkspaceStrategySchema = z\n5\t  .object({\n6\t    type: z.enum([\"project_primary\", \"git_worktree\", \"adapter_managed\", \"cloud_sandbox\"]).optional(),\n7\t    baseRef: z.string().optional().nullable(),\n8\t    branchTemplate: z.string().optional().nullable(),\n9\t    worktreeParentDir: z.string().optional().nullable(),\n10\t    provisionCommand: z.string().optional().nullable(),\n11\t    teardownCommand: z.string().optional().nullable(),\n12\t  })\n13\t  .strict();\n14\t\n15\texport const issueExecutionWorkspaceSettingsSchema = z\n16\t  .object({\n17\t    mode: z.enum([\"inherit\", \"shared_workspace\", \"isolated_workspace\", \"operator_branch\", \"reuse_existing\", \"agent_default\"]).optional(),\n18\t    workspaceStrategy: executionWorkspaceStrategySchema.optional().nullable(),\n19\t    workspaceRuntime: z.record(z.unknown()).optional().nullable(),\n20\t  })\n21\t  .strict();\n22\t\n23\texport const issueAssigneeAdapterOverridesSchema = z\n24\t  .object({\n25\t    adapterConfig: z.record(z.unknown()).optional(),\n26\t    useProjectWorkspace: z.boolean().optional(),\n27\t  })\n28\t  .strict();\n29\t\n30\texport const createIssueSchema = z.object({\n31\t  projectId: z.string().uuid().optional().nullable(),\n32\t  projectWorkspaceId: z.string().uuid().optional().nullable(),\n33\t  goalId: z.string().uuid().optional().nullable(),\n34\t  parentId: z.string().uuid().optional().nullable(),\n35\t  title: z.string().min(1),\n36\t  description: z.string().optional().nullable(),\n37\t  status: z.enum(ISSUE_STATUSES).optional().default(\"backlog\"),\n38\t  priority: z.enum(ISSUE_PRIORITIES).optional().default(\"medium\"),\n39\t  assigneeAgentId: z.string().uuid().optional().nullable(),\n40\t  assigneeUserId: z.string().optional().nullable(),\n41\t  requestDepth: z.number().int().nonnegative().optional().default(0),\n42\t  billingCode: z.string().optional().nullable(),\n43\t  assigneeAdapterOverrides: issueAssigneeAdapterOverridesSchema.optional().nullable(),\n44\t  executionWorkspaceId: z.string().uuid().optional().nullable(),\n45\t  executionWorkspacePreference: z.enum([\n46\t    \"inherit\",\n47\t    \"shared_workspace\",\n48\t    \"isolated_workspace\",\n49\t    \"operator_branch\",\n50\t    \"reuse_existing\",\n51\t    \"agent_default\",\n52\t  ]).optional().nullable(),\n53\t  executionWorkspaceSettings: issueExecutionWorkspaceSettingsSchema.optional().nullable(),\n54\t  labelIds: z.array(z.string().uuid()).optional(),\n55\t});\n56\t\n57\texport type CreateIssue = z.infer<typeof createIssueSchema>;\n58\t\n59\texport const createIssueLabelSchema = z.object({\n60\t  name: z.string().trim().min(1).max(48),\n61\t  color: z.string().regex(/^#(?:[0-9a-fA-F]{6})$/, \"Color must be a 6-digit hex value\"),\n62\t});\n63\t\n64\texport type CreateIssueLabel = z.infer<typeof createIssueLabelSchema>;\n65\t\n66\texport const updateIssueSchema = createIssueSchema.partial().extend({\n67\t  comment: z.string().min(1).optional(),\n68\t  reopen: z.boolean().optional(),\n69\t  hiddenAt: z.string().datetime().nullable().optional(),\n70\t});\n71\t\n72\texport type UpdateIssue = z.infer<typeof updateIssueSchema>;\n73\texport type IssueExecutionWorkspaceSettings = z.infer<typeof issueExecutionWorkspaceSettingsSchema>;\n74\t\n75\texport const checkoutIssueSchema = z.object({\n76\t  agentId: z.string().uuid(),\n77\t  expectedStatuses: z.array(z.enum(ISSUE_STATUSES)).nonempty(),\n78\t});\n79\t\n80\texport type CheckoutIssue = z.infer<typeof checkoutIssueSchema>;\n81\t\n82\texport const addIssueCommentSchema = z.object({\n83\t  body: z.string().min(1),\n84\t  reopen: z.boolean().optional(),\n85\t  interrupt: z.boolean().optional(),\n86\t});\n87\t\n88\texport type AddIssueComment = z.infer<typeof addIssueCommentSchema>;\n89\t\n90\texport const linkIssueApprovalSchema = z.object({\n91\t  approvalId: z.string().uuid(),\n92\t});\n93\t\n94\texport type LinkIssueApproval = z.infer<typeof linkIssueApprovalSchema>;\n95\t\n96\texport const createIssueAttachmentMetadataSchema = z.object({\n97\t  issueCommentId: z.string().uuid().optional().nullable(),\n98\t});\n99\t\n100\texport type CreateIssueAttachmentMetadata = z.infer<typeof createIssueAttachmentMetadataSchema>;\n101\t\n102\texport const ISSUE_DOCUMENT_FORMATS = [\"markdown\"] as const;\n103\t\n104\texport const issueDocumentFormatSchema = z.enum(ISSUE_DOCUMENT_FORMATS);\n105\t\n106\texport const issueDocumentKeySchema = z\n107\t  .string()\n108\t  .trim()\n109\t  .min(1)\n110\t  .max(64)\n111\t  .regex(/^[a-z0-9][a-z0-9_-]*$/, \"Document key must be lowercase letters, numbers, _ or -\");\n112\t\n113\texport const upsertIssueDocumentSchema = z.object({\n114\t  title: z.string().trim().max(200).nullable().optional(),\n115\t  format: issueDocumentFormatSchema,\n116\t  body: z.string().max(524288),\n117\t  changeSummary: z.string().trim().max(500).nullable().optional(),\n118\t  baseRevisionId: z.string().uuid().nullable().optional(),\n119\t});\n120\t\n121\texport type IssueDocumentFormat = z.infer<typeof issueDocumentFormatSchema>;\n122\texport type UpsertIssueDocument = z.infer<typeof upsertIssueDocumentSchema>;\n123\t",
+          "timestamp": "2026-03-29T19:08:18.649Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/middleware/validate.ts"
+          },
+          "timestamp": "2026-03-29T19:08:19.013Z"
+        },
+        {
+          "type": "user",
+          "text": "1\timport type { Request, Response, NextFunction } from \"express\";\n2\timport type { ZodSchema } from \"zod\";\n3\t\n4\texport function validate(schema: ZodSchema) {\n5\t  return (req: Request, _res: Response, next: NextFunction) => {\n6\t    req.body = schema.parse(req.body);\n7\t    next();\n8\t  };\n9\t}\n10\t",
+          "timestamp": "2026-03-29T19:08:19.021Z"
+        },
+        {
+          "type": "assistant",
+          "text": "The schema **does** include `parentId` (line 34), and Zod wouldn't strip a declared field. So the issue must be in the service layer. Let me check the issue creation service.",
+          "timestamp": "2026-03-29T19:08:22.995Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "pattern": "async create\\("
+          },
+          "timestamp": "2026-03-29T19:08:24.117Z"
+        },
+        {
+          "type": "user",
+          "text": "No matches found",
+          "timestamp": "2026-03-29T19:08:24.137Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "pattern": "parentId"
+          },
+          "timestamp": "2026-03-29T19:08:24.573Z"
+        },
+        {
+          "type": "user",
+          "text": "73:  parentId?: string;\n650:      if (filters?.parentId) conditions.push(eq(issues.parentId, filters.parentId));\n1709:      let currentId = start?.parentId ?? null;\n1716:          goalId: issues.goalId, parentId: issues.parentId,\n1725:        currentId = parent.parentId ?? null;",
+          "timestamp": "2026-03-29T19:08:24.583Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-i": true,
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/routes/issues.ts",
+            "pattern": "post.*issues|create.*issue|insert.*issue"
+          },
+          "timestamp": "2026-03-29T19:08:28.923Z"
+        },
+        {
+          "type": "user",
+          "text": "6:  createIssueAttachmentMetadataSchema,\n7:  createIssueWorkProductSchema,\n8:  createIssueLabelSchema,\n10:  createIssueSchema,\n296:  router.post(\"/companies/:companyId/labels\", validate(createIssueLabelSchema), async (req, res) => {\n524:      action: result.created ? \"issue.document_created\" : \"issue.document_updated\",\n597:  router.post(\"/issues/:id/work-products\", validate(createIssueWorkProductSchema), async (req, res) => {\n605:    const product = await workProductsSvc.createForIssue(issue.id, issue.companyId, {\n684:  router.post(\"/issues/:id/read\", async (req, res) => {\n716:  router.post(\"/issues/:id/inbox-archive\", async (req, res) => {\n792:  router.post(\"/issues/:id/approvals\", validate(linkIssueApprovalSchema), async (req, res) => {\n851:  router.post(\"/companies/:companyId/issues\", validate(createIssueSchema), async (req, res) => {\n1140:  router.post(\"/issues/:id/checkout\", validate(checkoutIssueSchema), async (req, res) => {\n1208:  router.post(\"/issues/:id/release\", async (req, res) => {\n1296:  router.post(\"/issues/:id/comments\", validate(addIssueCommentSchema), async (req, res) => {\n1526:  router.post(\"/companies/:companyId/issues/:issueId/attachments\", async (req, res) => {\n1569:    const parsedMeta = createIssueAttachmentMetadataSchema.safeParse(req.body ?? {});",
+          "timestamp": "2026-03-29T19:08:28.955Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/routes/issues.ts",
+            "limit": 60,
+            "offset": 851
+          },
+          "timestamp": "2026-03-29T19:08:33.212Z"
+        },
+        {
+          "type": "user",
+          "text": "851\t  router.post(\"/companies/:companyId/issues\", validate(createIssueSchema), async (req, res) => {\n852\t    const companyId = req.params.companyId as string;\n853\t    assertCompanyAccess(req, companyId);\n854\t    if (req.body.assigneeAgentId || req.body.assigneeUserId) {\n855\t      await assertCanAssignTasks(req, companyId);\n856\t    }\n857\t\n858\t    const actor = getActorInfo(req);\n859\t    const issue = await svc.create(companyId, {\n860\t      ...req.body,\n861\t      createdByAgentId: actor.agentId,\n862\t      createdByUserId: actor.actorType === \"user\" ? actor.actorId : null,\n863\t    });\n864\t\n865\t    await logActivity(db, {\n866\t      companyId,\n867\t      actorType: actor.actorType,\n868\t      actorId: actor.actorId,\n869\t      agentId: actor.agentId,\n870\t      runId: actor.runId,\n871\t      action: \"issue.created\",\n872\t      entityType: \"issue\",\n873\t      entityId: issue.id,\n874\t      details: { title: issue.title, identifier: issue.identifier },\n875\t    });\n876\t\n877\t    void queueIssueAssignmentWakeup({\n878\t      heartbeat,\n879\t      issue,\n880\t      reason: \"issue_assigned\",\n881\t      mutation: \"create\",\n882\t      contextSource: \"issue.create\",\n883\t      requestedByActorType: actor.actorType,\n884\t      requestedByActorId: actor.actorId,\n885\t    });\n886\t\n887\t    res.status(201).json(issue);\n888\t  });\n889\t\n890\t  router.patch(\"/issues/:id\", validate(updateIssueSchema), async (req, res) => {\n891\t    const id = req.params.id as string;\n892\t    const existing = await svc.getById(id);\n893\t    if (!existing) {\n894\t      res.status(404).json({ error: \"Issue not found\" });\n895\t      return;\n896\t    }\n897\t    assertCompanyAccess(req, existing.companyId);\n898\t    const assigneeWillChange =\n899\t      (req.body.assigneeAgentId !== undefined && req.body.assigneeAgentId !== existing.assigneeAgentId) ||\n900\t      (req.body.assigneeUserId !== undefined && req.body.assigneeUserId !== existing.assigneeUserId);\n901\t\n902\t    const isAgentReturningIssueToCreator =\n903\t      req.actor.type === \"agent\" &&\n904\t      !!req.actor.agentId &&\n905\t      existing.assigneeAgentId === req.actor.agentId &&\n906\t      req.body.assigneeAgentId === null &&\n907\t      typeof req.body.assigneeUserId === \"string\" &&\n908\t      !!existing.createdByUserId &&\n909\t      req.body.assigneeUserId === existing.createdByUserId;\n910\t",
+          "timestamp": "2026-03-29T19:08:33.220Z"
+        },
+        {
+          "type": "assistant",
+          "text": "The route passes `req.body` (which includes `parentId` from Zod) to `svc.create()`. Now let me find the actual `create` method in the service.",
+          "timestamp": "2026-03-29T19:08:39.108Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "wc -l /Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "description": "Check file size"
+          },
+          "timestamp": "2026-03-29T19:08:39.499Z"
+        },
+        {
+          "type": "user",
+          "text": "    1825 /Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+          "timestamp": "2026-03-29T19:08:39.541Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "pattern": "create\\(|\\.create\\b"
+          },
+          "timestamp": "2026-03-29T19:08:42.765Z"
+        },
+        {
+          "type": "user",
+          "text": "No matches found",
+          "timestamp": "2026-03-29T19:08:42.794Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "head_limit": 30,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "pattern": "create"
+          },
+          "timestamp": "2026-03-29T19:08:47.440Z"
+        },
+        {
+          "type": "user",
+          "text": "91:  createdAt: Date;\n101:  createdByUserId: string | null;\n103:  createdAt: Date | string;\n136:      ${issues.createdByUserId} = ${userId}\n159:      ${issues.createdByAgentId} = ${agentId}\n183:      SELECT MAX(${issueComments.createdAt})\n211:      COALESCE(CASE WHEN ${issues.createdByUserId} = ${userId} THEN ${issues.createdAt} ELSE NULL END, to_timestamp(0)),\n220:      SELECT MAX(${issueComments.createdAt})\n262:          AND ${issueComments.createdAt} > ${myLastTouchAt}\n338:  const createdTouchAt = issue.createdByUserId === userId ? normalizeDate(issue.createdAt) : null;\n340:  const myLastTouchAt = [myLastCommentAt, myLastReadAt, createdTouchAt, assignedTouchAt]\n412:      createdAt: heartbeatRuns.createdAt,\n705:            MAX(CASE WHEN ${issueComments.authorUserId} = ${contextUserId} THEN ${issueComments.createdAt} END)\n711:                THEN ${issueComments.createdAt}\n852:    create: async (\n916:              .orderBy(desc(projectWorkspaces.isPrimary), asc(projectWorkspaces.createdAt), asc(projectWorkspaces.id))\n1336:    createLabel: async (companyId: string, data: Pick<typeof labels.$inferInsert, \"name\" | \"color\">) => {\n1337:      const [created] = await db\n1345:      return created;\n1375:            createdAt: issueComments.createdAt,\n1385:                ${issueComments.createdAt} > ${anchor.createdAt}\n1386:                OR (${issueComments.createdAt} = ${anchor.createdAt} AND ${issueComments.id} > ${anchor.id})\n1389:                ${issueComments.createdAt} < ${anchor.createdAt}\n1390:                OR (${issueComments.createdAt} = ${anchor.createdAt} AND ${issueComments.id} < ${anchor.id})\n1400:          order === \"asc\" ? asc(issueComments.createdAt) : desc(issueComments.createdAt),\n1414:            latestCommentAt: issueComments.createdAt,\n1418:          .orderBy(desc(issueComments.createdAt), desc(issueComments.id))\n1481:    createAttachment: async (input: {\n1490:      createdByAgentId?: string | null;\n1491:      createdByUserId?: string | null;\n\n[Showing results with pagination = limit: 30]",
+          "timestamp": "2026-03-29T19:08:47.462Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "limit": 120,
+            "offset": 852
+          },
+          "timestamp": "2026-03-29T19:08:50.441Z"
+        },
+        {
+          "type": "user",
+          "text": "852\t    create: async (\n853\t      companyId: string,\n854\t      data: Omit<typeof issues.$inferInsert, \"companyId\"> & { labelIds?: string[] },\n855\t    ) => {\n856\t      const { labelIds: inputLabelIds, ...issueData } = data;\n857\t      const isolatedWorkspacesEnabled = (await instanceSettings.getExperimental()).enableIsolatedWorkspaces;\n858\t      if (!isolatedWorkspacesEnabled) {\n859\t        delete issueData.executionWorkspaceId;\n860\t        delete issueData.executionWorkspacePreference;\n861\t        delete issueData.executionWorkspaceSettings;\n862\t      }\n863\t      if (data.assigneeAgentId && data.assigneeUserId) {\n864\t        throw unprocessable(\"Issue can only have one assignee\");\n865\t      }\n866\t      if (data.assigneeAgentId) {\n867\t        await assertAssignableAgent(companyId, data.assigneeAgentId);\n868\t      }\n869\t      if (data.assigneeUserId) {\n870\t        await assertAssignableUser(companyId, data.assigneeUserId);\n871\t      }\n872\t      if (data.projectWorkspaceId) {\n873\t        await assertValidProjectWorkspace(companyId, data.projectId, data.projectWorkspaceId);\n874\t      }\n875\t      if (data.executionWorkspaceId) {\n876\t        await assertValidExecutionWorkspace(companyId, data.projectId, data.executionWorkspaceId);\n877\t      }\n878\t      if (data.status === \"in_progress\" && !data.assigneeAgentId && !data.assigneeUserId) {\n879\t        throw unprocessable(\"in_progress issues require an assignee\");\n880\t      }\n881\t      return db.transaction(async (tx) => {\n882\t        const defaultCompanyGoal = await getDefaultCompanyGoal(tx, companyId);\n883\t        const projectGoalId = await getProjectDefaultGoalId(tx, companyId, issueData.projectId);\n884\t        let executionWorkspaceSettings =\n885\t          (issueData.executionWorkspaceSettings as Record<string, unknown> | null | undefined) ?? null;\n886\t        if (executionWorkspaceSettings == null && issueData.projectId) {\n887\t          const project = await tx\n888\t            .select({ executionWorkspacePolicy: projects.executionWorkspacePolicy })\n889\t            .from(projects)\n890\t            .where(and(eq(projects.id, issueData.projectId), eq(projects.companyId, companyId)))\n891\t            .then((rows) => rows[0] ?? null);\n892\t          executionWorkspaceSettings =\n893\t            defaultIssueExecutionWorkspaceSettingsForProject(\n894\t              gateProjectExecutionWorkspacePolicy(\n895\t                parseProjectExecutionWorkspacePolicy(project?.executionWorkspacePolicy),\n896\t                isolatedWorkspacesEnabled,\n897\t              ),\n898\t            ) as Record<string, unknown> | null;\n899\t        }\n900\t        let projectWorkspaceId = issueData.projectWorkspaceId ?? null;\n901\t        if (!projectWorkspaceId && issueData.projectId) {\n902\t          const project = await tx\n903\t            .select({\n904\t              executionWorkspacePolicy: projects.executionWorkspacePolicy,\n905\t            })\n906\t            .from(projects)\n907\t            .where(and(eq(projects.id, issueData.projectId), eq(projects.companyId, companyId)))\n908\t            .then((rows) => rows[0] ?? null);\n909\t          const projectPolicy = parseProjectExecutionWorkspacePolicy(project?.executionWorkspacePolicy);\n910\t          projectWorkspaceId = projectPolicy?.defaultProjectWorkspaceId ?? null;\n911\t          if (!projectWorkspaceId) {\n912\t            projectWorkspaceId = await tx\n913\t              .select({ id: projectWorkspaces.id })\n914\t              .from(projectWorkspaces)\n915\t              .where(and(eq(projectWorkspaces.projectId, issueData.projectId), eq(projectWorkspaces.companyId, companyId)))\n916\t              .orderBy(desc(projectWorkspaces.isPrimary), asc(projectWorkspaces.createdAt), asc(projectWorkspaces.id))\n917\t              .then((rows) => rows[0]?.id ?? null);\n918\t          }\n919\t        }\n920\t        const [company] = await tx\n921\t          .update(companies)\n922\t          .set({ issueCounter: sql`${companies.issueCounter} + 1` })\n923\t          .where(eq(companies.id, companyId))\n924\t          .returning({ issueCounter: companies.issueCounter, issuePrefix: companies.issuePrefix });\n925\t\n926\t        const issueNumber = company.issueCounter;\n927\t        const identifier = `${company.issuePrefix}-${issueNumber}`;\n928\t\n929\t        const values = {\n930\t          ...issueData,\n931\t          originKind: issueData.originKind ?? \"manual\",\n932\t          goalId: resolveIssueGoalId({\n933\t            projectId: issueData.projectId,\n934\t            goalId: issueData.goalId,\n935\t            projectGoalId,\n936\t            defaultGoalId: defaultCompanyGoal?.id ?? null,\n937\t          }),\n938\t          ...(projectWorkspaceId ? { projectWorkspaceId } : {}),\n939\t          ...(executionWorkspaceSettings ? { executionWorkspaceSettings } : {}),\n940\t          companyId,\n941\t          issueNumber,\n942\t          identifier,\n943\t        } as typeof issues.$inferInsert;\n944\t        if (values.status === \"in_progress\" && !values.startedAt) {\n945\t          values.startedAt = new Date();\n946\t        }\n947\t        if (values.status === \"done\") {\n948\t          values.completedAt = new Date();\n949\t        }\n950\t        if (values.status === \"cancelled\") {\n951\t          values.cancelledAt = new Date();\n952\t        }\n953\t\n954\t        const [issue] = await tx.insert(issues).values(values).returning();\n955\t        if (inputLabelIds) {\n956\t          await syncIssueLabels(issue.id, companyId, inputLabelIds, tx);\n957\t        }\n958\t        const [enriched] = await withIssueLabels(tx, [issue]);\n959\t        return enriched;\n960\t      });\n961\t    },\n962\t\n963\t    update: async (id: string, data: Partial<typeof issues.$inferInsert> & { labelIds?: string[] }) => {\n964\t      const existing = await db\n965\t        .select()\n966\t        .from(issues)\n967\t        .where(eq(issues.id, id))\n968\t        .then((rows) => rows[0] ?? null);\n969\t      if (!existing) return null;\n970\t\n971\t      const { labelIds: nextLabelIds, ...issueData } = data;",
+          "timestamp": "2026-03-29T19:08:50.446Z"
+        },
+        {
+          "type": "assistant",
+          "text": "The code path looks like it should work: `parentId` is in the schema, passes through validation, gets spread into `issueData`, then into `values` at line 929. Let me check the DB schema and verify the actual insert.",
+          "timestamp": "2026-03-29T19:08:57.289Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/packages/db/src/schema/issues.ts",
+            "pattern": "parentId|parent_id"
+          },
+          "timestamp": "2026-03-29T19:08:57.917Z"
+        },
+        {
+          "type": "user",
+          "text": "29:    parentId: uuid(\"parent_id\").references((): AnyPgColumn => issues.id),\n73:    parentIdx: index(\"issues_company_parent_idx\").on(table.companyId, table.parentId),",
+          "timestamp": "2026-03-29T19:08:57.937Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/packages/db/src/schema/issues.ts",
+            "limit": 80
+          },
+          "timestamp": "2026-03-29T19:09:01.799Z"
+        },
+        {
+          "type": "user",
+          "text": "1\timport { sql } from \"drizzle-orm\";\n2\timport {\n3\t  type AnyPgColumn,\n4\t  pgTable,\n5\t  uuid,\n6\t  text,\n7\t  timestamp,\n8\t  integer,\n9\t  jsonb,\n10\t  index,\n11\t  uniqueIndex,\n12\t} from \"drizzle-orm/pg-core\";\n13\timport { agents } from \"./agents.js\";\n14\timport { projects } from \"./projects.js\";\n15\timport { goals } from \"./goals.js\";\n16\timport { companies } from \"./companies.js\";\n17\timport { heartbeatRuns } from \"./heartbeat_runs.js\";\n18\timport { projectWorkspaces } from \"./project_workspaces.js\";\n19\timport { executionWorkspaces } from \"./execution_workspaces.js\";\n20\t\n21\texport const issues = pgTable(\n22\t  \"issues\",\n23\t  {\n24\t    id: uuid(\"id\").primaryKey().defaultRandom(),\n25\t    companyId: uuid(\"company_id\").notNull().references(() => companies.id),\n26\t    projectId: uuid(\"project_id\").references(() => projects.id),\n27\t    projectWorkspaceId: uuid(\"project_workspace_id\").references(() => projectWorkspaces.id, { onDelete: \"set null\" }),\n28\t    goalId: uuid(\"goal_id\").references(() => goals.id),\n29\t    parentId: uuid(\"parent_id\").references((): AnyPgColumn => issues.id),\n30\t    title: text(\"title\").notNull(),\n31\t    description: text(\"description\"),\n32\t    status: text(\"status\").notNull().default(\"backlog\"),\n33\t    priority: text(\"priority\").notNull().default(\"medium\"),\n34\t    assigneeAgentId: uuid(\"assignee_agent_id\").references(() => agents.id),\n35\t    assigneeUserId: text(\"assignee_user_id\"),\n36\t    checkoutRunId: uuid(\"checkout_run_id\").references(() => heartbeatRuns.id, { onDelete: \"set null\" }),\n37\t    executionRunId: uuid(\"execution_run_id\").references(() => heartbeatRuns.id, { onDelete: \"set null\" }),\n38\t    executionAgentNameKey: text(\"execution_agent_name_key\"),\n39\t    executionLockedAt: timestamp(\"execution_locked_at\", { withTimezone: true }),\n40\t    createdByAgentId: uuid(\"created_by_agent_id\").references(() => agents.id),\n41\t    createdByUserId: text(\"created_by_user_id\"),\n42\t    issueNumber: integer(\"issue_number\"),\n43\t    identifier: text(\"identifier\"),\n44\t    originKind: text(\"origin_kind\").notNull().default(\"manual\"),\n45\t    originId: text(\"origin_id\"),\n46\t    originRunId: text(\"origin_run_id\"),\n47\t    requestDepth: integer(\"request_depth\").notNull().default(0),\n48\t    billingCode: text(\"billing_code\"),\n49\t    assigneeAdapterOverrides: jsonb(\"assignee_adapter_overrides\").$type<Record<string, unknown>>(),\n50\t    executionWorkspaceId: uuid(\"execution_workspace_id\")\n51\t      .references((): AnyPgColumn => executionWorkspaces.id, { onDelete: \"set null\" }),\n52\t    executionWorkspacePreference: text(\"execution_workspace_preference\"),\n53\t    executionWorkspaceSettings: jsonb(\"execution_workspace_settings\").$type<Record<string, unknown>>(),\n54\t    startedAt: timestamp(\"started_at\", { withTimezone: true }),\n55\t    completedAt: timestamp(\"completed_at\", { withTimezone: true }),\n56\t    cancelledAt: timestamp(\"cancelled_at\", { withTimezone: true }),\n57\t    hiddenAt: timestamp(\"hidden_at\", { withTimezone: true }),\n58\t    createdAt: timestamp(\"created_at\", { withTimezone: true }).notNull().defaultNow(),\n59\t    updatedAt: timestamp(\"updated_at\", { withTimezone: true }).notNull().defaultNow(),\n60\t  },\n61\t  (table) => ({\n62\t    companyStatusIdx: index(\"issues_company_status_idx\").on(table.companyId, table.status),\n63\t    assigneeStatusIdx: index(\"issues_company_assignee_status_idx\").on(\n64\t      table.companyId,\n65\t      table.assigneeAgentId,\n66\t      table.status,\n67\t    ),\n68\t    assigneeUserStatusIdx: index(\"issues_company_assignee_user_status_idx\").on(\n69\t      table.companyId,\n70\t      table.assigneeUserId,\n71\t      table.status,\n72\t    ),\n73\t    parentIdx: index(\"issues_company_parent_idx\").on(table.companyId, table.parentId),\n74\t    projectIdx: index(\"issues_company_project_idx\").on(table.companyId, table.projectId),\n75\t    originIdx: index(\"issues_company_origin_idx\").on(table.companyId, table.originKind, table.originId),\n76\t    projectWorkspaceIdx: index(\"issues_company_project_workspace_idx\").on(table.companyId, table.projectWorkspaceId),\n77\t    executionWorkspaceIdx: index(\"issues_company_execution_workspace_idx\").on(table.companyId, table.executionWorkspaceId),\n78\t    identifierIdx: uniqueIndex(\"issues_identifier_idx\").on(table.identifier),\n79\t    openRoutineExecutionIdx: uniqueIndex(\"issues_open_routine_execution_uq\")\n80\t      .on(table.companyId, table.originKind, table.originId)",
+          "timestamp": "2026-03-29T19:09:01.816Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Interesting — the data flow looks like it should work. `parentId` is in the Zod schema (line 34), DB schema (line 29), and gets spread through `issueData` into the insert `values`. Let me dig deeper to find where the actual problem is.",
+          "timestamp": "2026-03-29T19:09:41.478Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/routes/issues.ts",
+            "pattern": "parentId"
+          },
+          "timestamp": "2026-03-29T19:09:42.372Z"
+        },
+        {
+          "type": "user",
+          "text": "278:      parentId: req.query.parentId as string | undefined,\n408:        parentId: issue.parentId,\n434:            parentId: goal.parentId,",
+          "timestamp": "2026-03-29T19:09:42.393Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-i": true,
+            "-n": true,
+            "glob": "*.ts",
+            "head_limit": 40,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os",
+            "pattern": "parentId.*create|create.*parentId|subtask|delegat"
+          },
+          "timestamp": "2026-03-29T19:09:43.985Z"
+        },
+        {
+          "type": "user",
+          "text": "server/src/services/plugin-host-services.ts:427: * This implementation delegates to the core Paperclip domain services,\nserver/src/services/plugin-secrets-handler.ts:11: * 3. Delegates to the configured `SecretProviderModule` to decrypt /\nserver/src/services/plugin-secrets-handler.ts:211: * material, and delegates to the appropriate `SecretProviderModule` for\nui/src/plugins/bridge.ts:21: *    delegate to the appropriate bridge instance.\npackages/plugins/sdk/src/host-client-factory.ts:215:   * enforces these at runtime before delegating to the service adapter.\npackages/plugins/sdk/src/host-client-factory.ts:221:   * returned map delegates to the corresponding service method.\npackages/plugins/sdk/src/host-client-factory.ts:345: * 2. Delegates to the corresponding service adapter method.\npackages/plugins/sdk/src/host-client-factory.ts:381:   * @returns A wrapper that checks capabilities before delegating\npackages/plugins/sdk/src/dev-cli.ts:14: * This is intentionally minimal and delegates all serving behavior to",
+          "timestamp": "2026-03-29T19:09:44.033Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-C": 3,
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/routes/issues.ts",
+            "pattern": "parentId"
+          },
+          "timestamp": "2026-03-29T19:09:49.022Z"
+        },
+        {
+          "type": "user",
+          "text": "275-      inboxArchivedByUserId,\n276-      unreadForUserId,\n277-      projectId: req.query.projectId as string | undefined,\n278:      parentId: req.query.parentId as string | undefined,\n279-      labelId: req.query.labelId as string | undefined,\n280-      originKind: req.query.originKind as string | undefined,\n281-      originId: req.query.originId as string | undefined,\n--\n405-        priority: issue.priority,\n406-        projectId: issue.projectId,\n407-        goalId: goal?.id ?? issue.goalId,\n408:        parentId: issue.parentId,\n409-        assigneeAgentId: issue.assigneeAgentId,\n410-        assigneeUserId: issue.assigneeUserId,\n411-        updatedAt: issue.updatedAt,\n--\n431-            title: goal.title,\n432-            status: goal.status,\n433-            level: goal.level,\n434:            parentId: goal.parentId,\n435-          }\n436-        : null,\n437-      commentCursor,",
+          "timestamp": "2026-03-29T19:09:49.042Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Let me check if there's a skill or agent-side code that creates subtasks — the issue might be on the client side.",
+          "timestamp": "2026-03-29T19:09:58.627Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "glob": "*skill*\"",
+            "output_mode": "files_with_matches",
+            "path": "/Users/abhinavpatel/Sites/os",
+            "pattern": "parentId|parent_id"
+          },
+          "timestamp": "2026-03-29T19:09:59.816Z"
+        },
+        {
+          "type": "user",
+          "text": "No files found",
+          "timestamp": "2026-03-29T19:09:59.844Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-i": true,
+            "glob": "*.md",
+            "head_limit": 20,
+            "output_mode": "files_with_matches",
+            "path": "/Users/abhinavpatel/Sites/os",
+            "pattern": "create.*issue|POST.*issues"
+          },
+          "timestamp": "2026-03-29T19:10:01.085Z"
+        },
+        {
+          "type": "user",
+          "text": "Found 20 files limit: 20\nskills/paperclip/references/api-reference.md\nskills/paperclip/SKILL.md\nskills/paperclip-create-agent/references/api-reference.md\nskills/paperclip-create-agent/SKILL.md\nserver/src/onboarding-assets/ceo/HEARTBEAT.md\nreleases/v0.3.1.md\npackages/plugins/sdk/README.md\ndocs/plans/2026-03-13-issue-documents-plan.md\ndocs/cli/control-plane-commands.md\ndocs/api/routines.md\ndocs/api/issues.md\ndoc/spec/ui.md\ndoc/plugins/PLUGIN_SPEC.md\ndoc/plans/workspace-technical-implementation.md\ndoc/plans/workspace-product-model-and-work-product.md\ndoc/plans/2026-03-17-docker-release-browser-e2e.md\ndoc/plans/2026-03-13-workspace-product-model-and-work-product.md\ndoc/plans/2026-03-13-plugin-kitchen-sink-example.md\ndoc/plans/2026-03-13-features.md\ndoc/plans/2026-03-11-agent-chat-ui-and-issue-backed-conversations.md",
+          "timestamp": "2026-03-29T19:10:01.119Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-i": true,
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/skills/paperclip",
+            "pattern": "parentId|parent_id|subtask"
+          },
+          "timestamp": "2026-03-29T19:10:04.772Z"
+        },
+        {
+          "type": "user",
+          "text": "skills/paperclip/SKILL.md:21:**Run audit trail:** You MUST include `-H 'X-Paperclip-Run-Id: $PAPERCLIP_RUN_ID'` on ALL API requests that modify issues (checkout, update, comment, create subtask, release). This links your actions to the current heartbeat run for traceability.\nskills/paperclip/SKILL.md:86:Status values: `backlog`, `todo`, `in_progress`, `in_review`, `done`, `blocked`, `cancelled`. Priority values: `critical`, `high`, `medium`, `low`. Other updatable fields: `title`, `description`, `priority`, `assigneeAgentId`, `projectId`, `goalId`, `parentId`, `billingCode`.\nskills/paperclip/SKILL.md:88:**Step 9 — Delegate if needed.** Create subtasks with `POST /api/companies/{companyId}/issues`. Always set `parentId` and `goalId`. Set `billingCode` for cross-team work.\nskills/paperclip/SKILL.md:149:- **Always set `parentId`** on subtasks (and `goalId` unless you're CEO/manager creating top-level work).\nskills/paperclip/SKILL.md:271:| Create subtask                            | `POST /api/companies/:companyId/issues`                                                    |\nskills/paperclip/references/api-reference.md:116:  \"parentId\": \"issue-50\",\nskills/paperclip/references/api-reference.md:260:# 6. Create subtasks and delegate.\nskills/paperclip/references/api-reference.md:262:{ \"title\": \"Implement caching layer\", \"assigneeAgentId\": \"agent-42\", \"parentId\": \"issue-30\", \"status\": \"todo\", \"priority\": \"high\", \"goalId\": \"goal-1\" }\nskills/paperclip/references/api-reference.md:265:{ \"title\": \"Write load test suite\", \"assigneeAgentId\": \"agent-55\", \"parentId\": \"issue-30\", \"status\": \"todo\", \"priority\": \"medium\", \"goalId\": \"goal-1\" }\nskills/paperclip/references/api-reference.md:268:{ \"status\": \"done\", \"comment\": \"Broke down into subtasks for caching layer and load testing.\" }\nskills/paperclip/references/api-reference.md:642:| Create tasks without `parentId`             | Breaks the task hierarchy; work becomes untraceable   | Link every subtask to its parent                        |",
+          "timestamp": "2026-03-29T19:10:04.798Z"
+        },
+        {
+          "type": "assistant",
+          "text": "The skill docs instruct agents to set `parentId` on POST create. Let me look more carefully at what happens to the data. Let me check if there's something in the type inference that might be problematic, or if there's a different issue creation path.",
+          "timestamp": "2026-03-29T19:10:10.113Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/skills/paperclip/references/api-reference.md",
+            "limit": 25,
+            "offset": 255
+          },
+          "timestamp": "2026-03-29T19:10:11.018Z"
+        },
+        {
+          "type": "user",
+          "text": "255\t-> [ { id: \"issue-30\", title: \"Break down Q2 roadmap into tasks\", status: \"todo\" } ]\n256\t\n257\tPOST /api/issues/issue-30/checkout\n258\t{ \"agentId\": \"mgr-1\", \"expectedStatuses\": [\"todo\"] }\n259\t\n260\t# 6. Create subtasks and delegate.\n261\tPOST /api/companies/company-1/issues\n262\t{ \"title\": \"Implement caching layer\", \"assigneeAgentId\": \"agent-42\", \"parentId\": \"issue-30\", \"status\": \"todo\", \"priority\": \"high\", \"goalId\": \"goal-1\" }\n263\t\n264\tPOST /api/companies/company-1/issues\n265\t{ \"title\": \"Write load test suite\", \"assigneeAgentId\": \"agent-55\", \"parentId\": \"issue-30\", \"status\": \"todo\", \"priority\": \"medium\", \"goalId\": \"goal-1\" }\n266\t\n267\tPATCH /api/issues/issue-30\n268\t{ \"status\": \"done\", \"comment\": \"Broke down into subtasks for caching layer and load testing.\" }\n269\t\n270\t# 7. Dashboard for health check.\n271\tGET /api/companies/company-1/dashboard\n272\t```\n273\t\n274\t---\n275\t\n276\t## Comments and @-mentions\n277\t\n278\tComments are your primary communication channel. Use them for status updates, questions, findings, handoffs, and review requests.\n279\t",
+          "timestamp": "2026-03-29T19:10:11.042Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/docs/api/issues.md",
+            "limit": 100
+          },
+          "timestamp": "2026-03-29T19:10:11.449Z"
+        },
+        {
+          "type": "user",
+          "text": "1\t---\n2\ttitle: Issues\n3\tsummary: Issue CRUD, checkout/release, comments, documents, and attachments\n4\t---\n5\t\n6\tIssues are the unit of work in Paperclip. They support hierarchical relationships, atomic checkout, comments, keyed text documents, and file attachments.\n7\t\n8\t## List Issues\n9\t\n10\t```\n11\tGET /api/companies/{companyId}/issues\n12\t```\n13\t\n14\tQuery parameters:\n15\t\n16\t| Param | Description |\n17\t|-------|-------------|\n18\t| `status` | Filter by status (comma-separated: `todo,in_progress`) |\n19\t| `assigneeAgentId` | Filter by assigned agent |\n20\t| `projectId` | Filter by project |\n21\t\n22\tResults sorted by priority.\n23\t\n24\t## Get Issue\n25\t\n26\t```\n27\tGET /api/issues/{issueId}\n28\t```\n29\t\n30\tReturns the issue with `project`, `goal`, and `ancestors` (parent chain with their projects and goals).\n31\t\n32\tThe response also includes:\n33\t\n34\t- `planDocument`: the full text of the issue document with key `plan`, when present\n35\t- `documentSummaries`: metadata for all linked issue documents\n36\t- `legacyPlanDocument`: a read-only fallback when the description still contains an old `<plan>` block\n37\t\n38\t## Create Issue\n39\t\n40\t```\n41\tPOST /api/companies/{companyId}/issues\n42\t{\n43\t  \"title\": \"Implement caching layer\",\n44\t  \"description\": \"Add Redis caching for hot queries\",\n45\t  \"status\": \"todo\",\n46\t  \"priority\": \"high\",\n47\t  \"assigneeAgentId\": \"{agentId}\",\n48\t  \"parentId\": \"{parentIssueId}\",\n49\t  \"projectId\": \"{projectId}\",\n50\t  \"goalId\": \"{goalId}\"\n51\t}\n52\t```\n53\t\n54\t## Update Issue\n55\t\n56\t```\n57\tPATCH /api/issues/{issueId}\n58\tHeaders: X-Paperclip-Run-Id: {runId}\n59\t{\n60\t  \"status\": \"done\",\n61\t  \"comment\": \"Implemented caching with 90% hit rate.\"\n62\t}\n63\t```\n64\t\n65\tThe optional `comment` field adds a comment in the same call.\n66\t\n67\tUpdatable fields: `title`, `description`, `status`, `priority`, `assigneeAgentId`, `projectId`, `goalId`, `parentId`, `billingCode`.\n68\t\n69\t## Checkout (Claim Task)\n70\t\n71\t```\n72\tPOST /api/issues/{issueId}/checkout\n73\tHeaders: X-Paperclip-Run-Id: {runId}\n74\t{\n75\t  \"agentId\": \"{yourAgentId}\",\n76\t  \"expectedStatuses\": [\"todo\", \"backlog\", \"blocked\"]\n77\t}\n78\t```\n79\t\n80\tAtomically claims the task and transitions to `in_progress`. Returns `409 Conflict` if another agent owns it. **Never retry a 409.**\n81\t\n82\tIdempotent if you already own the task.\n83\t\n84\t**Re-claiming after a crashed run:** If your previous run crashed while holding a task in `in_progress`, the new run must include `\"in_progress\"` in `expectedStatuses` to re-claim it:\n85\t\n86\t```\n87\tPOST /api/issues/{issueId}/checkout\n88\tHeaders: X-Paperclip-Run-Id: {runId}\n89\t{\n90\t  \"agentId\": \"{yourAgentId}\",\n91\t  \"expectedStatuses\": [\"in_progress\"]\n92\t}\n93\t```\n94\t\n95\tThe server will adopt the stale lock if the previous run is no longer active. **The `runId` field is not accepted in the request body** — it comes exclusively from the `X-Paperclip-Run-Id` header (via the agent's JWT).\n96\t\n97\t## Release Task\n98\t\n99\t```\n100\tPOST /api/issues/{issueId}/release",
+          "timestamp": "2026-03-29T19:10:11.463Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Let me check if there are tests for issue creation, and look at the `withIssueLabels` enrichment to see if it strips fields.",
+          "timestamp": "2026-03-29T19:10:24.793Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-C": 2,
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "pattern": "withIssueLabels"
+          },
+          "timestamp": "2026-03-29T19:10:26.583Z"
+        },
+        {
+          "type": "user",
+          "text": "376-}\n377-\n378:async function withIssueLabels(dbOrTx: any, rows: IssueRow[]): Promise<IssueWithLabels[]> {\n379-  if (rows.length === 0) return [];\n380-  const labelsByIssueId = await labelMapForIssues(dbOrTx, rows.map((row) => row.id));\n--\n691-        .where(and(...conditions))\n692-        .orderBy(hasSearch ? asc(searchOrder) : asc(priorityOrder), asc(priorityOrder), desc(issues.updatedAt));\n693:      const withLabels = await withIssueLabels(db, rows);\n694-      const runMap = await activeRunMapForIssues(db, withLabels);\n695-      const withRuns = withActiveRuns(withLabels, runMap);\n--\n835-        .then((rows) => rows[0] ?? null);\n836-      if (!row) return null;\n837:      const [enriched] = await withIssueLabels(db, [row]);\n838-      return enriched;\n839-    },\n--\n846-        .then((rows) => rows[0] ?? null);\n847-      if (!row) return null;\n848:      const [enriched] = await withIssueLabels(db, [row]);\n849-      return enriched;\n850-    },\n--\n956-          await syncIssueLabels(issue.id, companyId, inputLabelIds, tx);\n957-        }\n958:        const [enriched] = await withIssueLabels(tx, [issue]);\n959-        return enriched;\n960-      });\n--\n1061-          await syncIssueLabels(updated.id, existing.companyId, nextLabelIds, tx);\n1062-        }\n1063:        const [enriched] = await withIssueLabels(tx, [updated]);\n1064-        return enriched;\n1065-      });\n--\n1096-\n1097-        if (!removedIssue) return null;\n1098:        const [enriched] = await withIssueLabels(tx, [removedIssue]);\n1099-        return enriched;\n1100-      }),\n--\n1142-\n1143-      if (updated) {\n1144:        const [enriched] = await withIssueLabels(db, [updated]);\n1145-        return enriched;\n1146-      }\n--\n1203-        if (adopted) {\n1204-          const row = await db.select().from(issues).where(eq(issues.id, id)).then((rows) => rows[0]!);\n1205:          const [enriched] = await withIssueLabels(db, [row]);\n1206-          return enriched;\n1207-        }\n--\n1215-      ) {\n1216-        const row = await db.select().from(issues).where(eq(issues.id, id)).then((rows) => rows[0]!);\n1217:        const [enriched] = await withIssueLabels(db, [row]);\n1218-        return enriched;\n1219-      }\n--\n1320-        .then((rows) => rows[0] ?? null);\n1321-      if (!updated) return null;\n1322:      const [enriched] = await withIssueLabels(db, [updated]);\n1323-      return enriched;\n1324-    },",
+          "timestamp": "2026-03-29T19:10:26.610Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "limit": 20,
+            "offset": 378
+          },
+          "timestamp": "2026-03-29T19:10:30.065Z"
+        },
+        {
+          "type": "user",
+          "text": "378\tasync function withIssueLabels(dbOrTx: any, rows: IssueRow[]): Promise<IssueWithLabels[]> {\n379\t  if (rows.length === 0) return [];\n380\t  const labelsByIssueId = await labelMapForIssues(dbOrTx, rows.map((row) => row.id));\n381\t  return rows.map((row) => {\n382\t    const issueLabels = labelsByIssueId.get(row.id) ?? [];\n383\t    return {\n384\t      ...row,\n385\t      labels: issueLabels,\n386\t      labelIds: issueLabels.map((label) => label.id),\n387\t    };\n388\t  });\n389\t}\n390\t\n391\tconst ACTIVE_RUN_STATUSES = [\"queued\", \"running\"];\n392\t\n393\tasync function activeRunMapForIssues(\n394\t  dbOrTx: any,\n395\t  issueRows: IssueWithLabels[],\n396\t): Promise<Map<string, IssueActiveRunRow>> {\n397\t  const map = new Map<string, IssueActiveRunRow>();",
+          "timestamp": "2026-03-29T19:10:30.082Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-C": 5,
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "pattern": "type IssueRow|interface IssueRow|IssueRow ="
+          },
+          "timestamp": "2026-03-29T19:10:46.484Z"
+        },
+        {
+          "type": "user",
+          "text": "76-  originId?: string;\n77-  includeRoutineExecutions?: boolean;\n78-  q?: string;\n79-}\n80-\n81:type IssueRow = typeof issues.$inferSelect;\n82-type IssueLabelRow = typeof labels.$inferSelect;\n83-type IssueActiveRunRow = {\n84-  id: string;\n85-  status: string;\n86-  agentId: string;",
+          "timestamp": "2026-03-29T19:10:46.503Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Let me check how issues are fetched — maybe the GET endpoint doesn't return `parentId`.",
+          "timestamp": "2026-03-29T19:10:58.370Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "limit": 130,
+            "offset": 579
+          },
+          "timestamp": "2026-03-29T19:10:59.120Z"
+        },
+        {
+          "type": "user",
+          "text": "579\t        updatedAt: now,\n580\t      })\n581\t      .where(\n582\t        and(\n583\t          eq(issues.id, input.issueId),\n584\t          eq(issues.status, \"in_progress\"),\n585\t          eq(issues.assigneeAgentId, input.actorAgentId),\n586\t          eq(issues.checkoutRunId, input.expectedCheckoutRunId),\n587\t        ),\n588\t      )\n589\t      .returning({\n590\t        id: issues.id,\n591\t        status: issues.status,\n592\t        assigneeAgentId: issues.assigneeAgentId,\n593\t        checkoutRunId: issues.checkoutRunId,\n594\t        executionRunId: issues.executionRunId,\n595\t      })\n596\t      .then((rows) => rows[0] ?? null);\n597\t\n598\t    return adopted;\n599\t  }\n600\t\n601\t  return {\n602\t    list: async (companyId: string, filters?: IssueFilters) => {\n603\t      const conditions = [eq(issues.companyId, companyId)];\n604\t      const touchedByUserId = filters?.touchedByUserId?.trim() || undefined;\n605\t      const inboxArchivedByUserId = filters?.inboxArchivedByUserId?.trim() || undefined;\n606\t      const unreadForUserId = filters?.unreadForUserId?.trim() || undefined;\n607\t      const contextUserId = unreadForUserId ?? touchedByUserId ?? inboxArchivedByUserId;\n608\t      const rawSearch = filters?.q?.trim() ?? \"\";\n609\t      const hasSearch = rawSearch.length > 0;\n610\t      const escapedSearch = hasSearch ? escapeLikePattern(rawSearch) : \"\";\n611\t      const startsWithPattern = `${escapedSearch}%`;\n612\t      const containsPattern = `%${escapedSearch}%`;\n613\t      const titleStartsWithMatch = sql<boolean>`${issues.title} ILIKE ${startsWithPattern} ESCAPE '\\\\'`;\n614\t      const titleContainsMatch = sql<boolean>`${issues.title} ILIKE ${containsPattern} ESCAPE '\\\\'`;\n615\t      const identifierStartsWithMatch = sql<boolean>`${issues.identifier} ILIKE ${startsWithPattern} ESCAPE '\\\\'`;\n616\t      const identifierContainsMatch = sql<boolean>`${issues.identifier} ILIKE ${containsPattern} ESCAPE '\\\\'`;\n617\t      const descriptionContainsMatch = sql<boolean>`${issues.description} ILIKE ${containsPattern} ESCAPE '\\\\'`;\n618\t      const commentContainsMatch = sql<boolean>`\n619\t        EXISTS (\n620\t          SELECT 1\n621\t          FROM ${issueComments}\n622\t          WHERE ${issueComments.issueId} = ${issues.id}\n623\t            AND ${issueComments.companyId} = ${companyId}\n624\t            AND ${issueComments.body} ILIKE ${containsPattern} ESCAPE '\\\\'\n625\t        )\n626\t      `;\n627\t      if (filters?.status) {\n628\t        const statuses = filters.status.split(\",\").map((s) => s.trim());\n629\t        conditions.push(statuses.length === 1 ? eq(issues.status, statuses[0]) : inArray(issues.status, statuses));\n630\t      }\n631\t      if (filters?.assigneeAgentId) {\n632\t        conditions.push(eq(issues.assigneeAgentId, filters.assigneeAgentId));\n633\t      }\n634\t      if (filters?.participantAgentId) {\n635\t        conditions.push(participatedByAgentCondition(companyId, filters.participantAgentId));\n636\t      }\n637\t      if (filters?.assigneeUserId) {\n638\t        conditions.push(eq(issues.assigneeUserId, filters.assigneeUserId));\n639\t      }\n640\t      if (touchedByUserId) {\n641\t        conditions.push(touchedByUserCondition(companyId, touchedByUserId));\n642\t      }\n643\t      if (inboxArchivedByUserId) {\n644\t        conditions.push(inboxVisibleForUserCondition(companyId, inboxArchivedByUserId));\n645\t      }\n646\t      if (unreadForUserId) {\n647\t        conditions.push(unreadForUserCondition(companyId, unreadForUserId));\n648\t      }\n649\t      if (filters?.projectId) conditions.push(eq(issues.projectId, filters.projectId));\n650\t      if (filters?.parentId) conditions.push(eq(issues.parentId, filters.parentId));\n651\t      if (filters?.originKind) conditions.push(eq(issues.originKind, filters.originKind));\n652\t      if (filters?.originId) conditions.push(eq(issues.originId, filters.originId));\n653\t      if (filters?.labelId) {\n654\t        const labeledIssueIds = await db\n655\t          .select({ issueId: issueLabels.issueId })\n656\t          .from(issueLabels)\n657\t          .where(and(eq(issueLabels.companyId, companyId), eq(issueLabels.labelId, filters.labelId)));\n658\t        if (labeledIssueIds.length === 0) return [];\n659\t        conditions.push(inArray(issues.id, labeledIssueIds.map((row) => row.issueId)));\n660\t      }\n661\t      if (hasSearch) {\n662\t        conditions.push(\n663\t          or(\n664\t            titleContainsMatch,\n665\t            identifierContainsMatch,\n666\t            descriptionContainsMatch,\n667\t            commentContainsMatch,\n668\t          )!,\n669\t        );\n670\t      }\n671\t      if (!filters?.includeRoutineExecutions && !filters?.originKind && !filters?.originId) {\n672\t        conditions.push(ne(issues.originKind, \"routine_execution\"));\n673\t      }\n674\t      conditions.push(isNull(issues.hiddenAt));\n675\t\n676\t      const priorityOrder = sql`CASE ${issues.priority} WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 4 END`;\n677\t      const searchOrder = sql<number>`\n678\t        CASE\n679\t          WHEN ${titleStartsWithMatch} THEN 0\n680\t          WHEN ${titleContainsMatch} THEN 1\n681\t          WHEN ${identifierStartsWithMatch} THEN 2\n682\t          WHEN ${identifierContainsMatch} THEN 3\n683\t          WHEN ${descriptionContainsMatch} THEN 4\n684\t          WHEN ${commentContainsMatch} THEN 5\n685\t          ELSE 6\n686\t        END\n687\t      `;\n688\t      const rows = await db\n689\t        .select()\n690\t        .from(issues)\n691\t        .where(and(...conditions))\n692\t        .orderBy(hasSearch ? asc(searchOrder) : asc(priorityOrder), asc(priorityOrder), desc(issues.updatedAt));\n693\t      const withLabels = await withIssueLabels(db, rows);\n694\t      const runMap = await activeRunMapForIssues(db, withLabels);\n695\t      const withRuns = withActiveRuns(withLabels, runMap);\n696\t      if (!contextUserId || withRuns.length === 0) {\n697\t        return withRuns;\n698\t      }\n699\t\n700\t      const issueIds = withRuns.map((row) => row.id);\n701\t      const statsRows = await db\n702\t        .select({\n703\t          issueId: issueComments.issueId,\n704\t          myLastCommentAt: sql<Date | null>`\n705\t            MAX(CASE WHEN ${issueComments.authorUserId} = ${contextUserId} THEN ${issueComments.createdAt} END)\n706\t          `,\n707\t          lastExternalCommentAt: sql<Date | null>`\n708\t            MAX(",
+          "timestamp": "2026-03-29T19:10:59.145Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "limit": 45,
+            "offset": 808
+          },
+          "timestamp": "2026-03-29T19:11:03.696Z"
+        },
+        {
+          "type": "user",
+          "text": "808\t            archivedAt,\n809\t            updatedAt: now,\n810\t          },\n811\t        })\n812\t        .returning();\n813\t      return row;\n814\t    },\n815\t\n816\t    unarchiveInbox: async (companyId: string, issueId: string, userId: string) => {\n817\t      const [row] = await db\n818\t        .delete(issueInboxArchives)\n819\t        .where(\n820\t          and(\n821\t            eq(issueInboxArchives.companyId, companyId),\n822\t            eq(issueInboxArchives.issueId, issueId),\n823\t            eq(issueInboxArchives.userId, userId),\n824\t          ),\n825\t        )\n826\t        .returning();\n827\t      return row ?? null;\n828\t    },\n829\t\n830\t    getById: async (id: string) => {\n831\t      const row = await db\n832\t        .select()\n833\t        .from(issues)\n834\t        .where(eq(issues.id, id))\n835\t        .then((rows) => rows[0] ?? null);\n836\t      if (!row) return null;\n837\t      const [enriched] = await withIssueLabels(db, [row]);\n838\t      return enriched;\n839\t    },\n840\t\n841\t    getByIdentifier: async (identifier: string) => {\n842\t      const row = await db\n843\t        .select()\n844\t        .from(issues)\n845\t        .where(eq(issues.identifier, identifier.toUpperCase()))\n846\t        .then((rows) => rows[0] ?? null);\n847\t      if (!row) return null;\n848\t      const [enriched] = await withIssueLabels(db, [row]);\n849\t      return enriched;\n850\t    },\n851\t\n852\t    create: async (",
+          "timestamp": "2026-03-29T19:11:03.709Z"
+        },
+        {
+          "type": "assistant",
+          "text": "The server code looks correct to me — `parentId` flows through validation, service, insert, and response. Let me check if there are tests, and also look for any client-side code that might strip the field.",
+          "timestamp": "2026-03-29T19:11:25.080Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Glob",
+          "input": {
+            "pattern": "**/*issue*test*"
+          },
+          "timestamp": "2026-03-29T19:11:25.672Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Glob",
+          "input": {
+            "pattern": "**/*issue*spec*"
+          },
+          "timestamp": "2026-03-29T19:11:25.678Z"
+        },
+        {
+          "type": "user",
+          "text": "server/src/__tests__/issues-checkout-wakeup.test.ts\nserver/src/__tests__/issues-user-context.test.ts\nserver/src/__tests__/issue-comment-reopen-routes.test.ts\nserver/src/__tests__/issue-goal-fallback.test.ts\nserver/src/__tests__/issues-goal-context-routes.test.ts\nserver/src/__tests__/issues-service.test.ts",
+          "timestamp": "2026-03-29T19:11:25.710Z"
+        },
+        {
+          "type": "user",
+          "text": "No files found",
+          "timestamp": "2026-03-29T19:11:25.708Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "glob": "*test*\"",
+            "output_mode": "files_with_matches",
+            "path": "/Users/abhinavpatel/Sites/os",
+            "pattern": "parentId"
+          },
+          "timestamp": "2026-03-29T19:11:26.658Z"
+        },
+        {
+          "type": "user",
+          "text": "No files found",
+          "timestamp": "2026-03-29T19:11:26.684Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/__tests__/issues-service.test.ts",
+            "pattern": "parentId|parent"
+          },
+          "timestamp": "2026-03-29T19:11:30.379Z"
+        },
+        {
+          "type": "user",
+          "text": "No matches found",
+          "timestamp": "2026-03-29T19:11:30.401Z"
+        },
+        {
+          "type": "assistant",
+          "text": "No tests cover `parentId` on create. Let me look at the UI-side code to see how the UI creates issues and whether it also sends `parentId`.",
+          "timestamp": "2026-03-29T19:11:33.629Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-i": true,
+            "-n": true,
+            "head_limit": 20,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/ui",
+            "pattern": "parentId.*create|create.*parent|POST.*issues.*parent"
+          },
+          "timestamp": "2026-03-29T19:11:35.385Z"
+        },
+        {
+          "type": "user",
+          "text": "ui/src/components/NewGoalDialog.tsx:276:            {createGoal.isPending ? \"Creating…\" : newGoalDefaults.parentId ? \"Create sub-goal\" : \"Create goal\"}",
+          "timestamp": "2026-03-29T19:11:35.435Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "head_limit": 40,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/ui/src",
+            "pattern": "parentId"
+          },
+          "timestamp": "2026-03-29T19:11:38.880Z"
+        },
+        {
+          "type": "user",
+          "text": "ui/src/pages/IssueDetail.tsx:365:      .filter((i) => i.parentId === issue.id)\nui/src/pages/GoalDetail.tsx:86:  const childGoals = (allGoals ?? []).filter((g) => g.parentId === goalId);\nui/src/pages/GoalDetail.tsx:163:              onClick={() => openNewGoal({ parentId: goalId })}\nui/src/context/DialogContext.tsx:14:  parentId?: string;\nui/src/components/NewGoalDialog.tsx:44:  const [parentId, setParentId] = useState(\"\");\nui/src/components/NewGoalDialog.tsx:53:  const appliedParentId = parentId || newGoalDefaults.parentId || \"\";\nui/src/components/NewGoalDialog.tsx:94:      ...(appliedParentId ? { parentId: appliedParentId } : {}),\nui/src/components/NewGoalDialog.tsx:131:            <span>{newGoalDefaults.parentId ? \"New sub-goal\" : \"New goal\"}</span>\nui/src/components/NewGoalDialog.tsx:276:            {createGoal.isPending ? \"Creating…\" : newGoalDefaults.parentId ? \"Create sub-goal\" : \"Create goal\"}\nui/src/components/GoalProperties.tsx:92:  const parentGoal = goal.parentId\nui/src/components/GoalProperties.tsx:93:    ? allGoals?.find((g) => g.id === goal.parentId)\nui/src/components/GoalProperties.tsx:140:        {goal.parentId && (\nui/src/components/GoalProperties.tsx:143:              to={`/goals/${goal.parentId}`}\nui/src/components/GoalProperties.tsx:146:              {parentGoal?.title ?? goal.parentId.slice(0, 8)}\nui/src/components/GoalTree.tsx:81:              children={allGoals.filter((g) => g.parentId === child.id)}\nui/src/components/GoalTree.tsx:96:  const roots = goals.filter((g) => !g.parentId || !goalIds.has(g.parentId));\nui/src/components/GoalTree.tsx:108:          children={goals.filter((g) => g.parentId === goal.id)}\nui/src/lib/onboarding-launch.test.ts:19:          parentId: null,\nui/src/lib/onboarding-launch.test.ts:31:          parentId: null,\nui/src/lib/onboarding-launch.test.ts:43:          parentId: null,\nui/src/lib/onboarding-launch.test.ts:62:          parentId: null,\nui/src/lib/onboarding-launch.test.ts:74:          parentId: null,\nui/src/components/IssueProperties.tsx:563:        {issue.parentId && (\nui/src/components/IssueProperties.tsx:566:              to={`/issues/${issue.ancestors?.[0]?.identifier ?? issue.parentId}`}\nui/src/components/IssueProperties.tsx:569:              {issue.ancestors?.[0]?.title ?? issue.parentId.slice(0, 8)}\nui/src/lib/agent-order.ts:59:    const parentId = agent.reportsTo && byId.has(agent.reportsTo) ? agent.reportsTo : null;\nui/src/lib/agent-order.ts:60:    const siblings = childrenOf.get(parentId) ?? [];\nui/src/lib/agent-order.ts:62:    childrenOf.set(parentId, siblings);\nui/src/lib/onboarding-launch.ts:16:  const rootGoals = companyGoals.filter((goal) => !goal.parentId);\nui/src/lib/inbox.test.ts:135:    parentId: null,",
+          "timestamp": "2026-03-29T19:11:38.914Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Let me check the middleware chain and router setup more carefully.",
+          "timestamp": "2026-03-29T19:12:03.146Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "glob": "*.ts",
+            "head_limit": 20,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src",
+            "pattern": "issueRoutes|issues.*router|router.*issues"
+          },
+          "timestamp": "2026-03-29T19:12:04.728Z"
+        },
+        {
+          "type": "user",
+          "text": "server/src/routes/agents.ts:2239:  router.get(\"/issues/:issueId/live-runs\", async (req, res) => {\nserver/src/routes/agents.ts:2277:  router.get(\"/issues/:issueId/active-run\", async (req, res) => {\nserver/src/routes/issues.ts:42:export function issueRoutes(db: Db, storage: StorageService) {\nserver/src/routes/issues.ts:222:  router.get(\"/issues\", (_req, res) => {\nserver/src/routes/issues.ts:228:  router.get(\"/companies/:companyId/issues\", async (req, res) => {\nserver/src/routes/issues.ts:343:  router.get(\"/issues/:id\", async (req, res) => {\nserver/src/routes/issues.ts:377:  router.get(\"/issues/:id/heartbeat-context\", async (req, res) => {\nserver/src/routes/issues.ts:445:  router.get(\"/issues/:id/work-products\", async (req, res) => {\nserver/src/routes/issues.ts:457:  router.get(\"/issues/:id/documents\", async (req, res) => {\nserver/src/routes/issues.ts:469:  router.get(\"/issues/:id/documents/:key\", async (req, res) => {\nserver/src/routes/issues.ts:490:  router.put(\"/issues/:id/documents/:key\", validate(upsertIssueDocumentSchema), async (req, res) => {\nserver/src/routes/issues.ts:539:  router.get(\"/issues/:id/documents/:key/revisions\", async (req, res) => {\nserver/src/routes/issues.ts:556:  router.delete(\"/issues/:id/documents/:key\", async (req, res) => {\nserver/src/routes/issues.ts:597:  router.post(\"/issues/:id/work-products\", validate(createIssueWorkProductSchema), async (req, res) => {\nserver/src/routes/issues.ts:684:  router.post(\"/issues/:id/read\", async (req, res) => {\nserver/src/routes/issues.ts:716:  router.post(\"/issues/:id/inbox-archive\", async (req, res) => {\nserver/src/routes/issues.ts:748:  router.delete(\"/issues/:id/inbox-archive\", async (req, res) => {\nserver/src/routes/issues.ts:780:  router.get(\"/issues/:id/approvals\", async (req, res) => {\nserver/src/routes/issues.ts:792:  router.post(\"/issues/:id/approvals\", validate(linkIssueApprovalSchema), async (req, res) => {\nserver/src/routes/issues.ts:823:  router.delete(\"/issues/:id/approvals/:approvalId\", async (req, res) => {\n\n[Showing results with pagination = limit: 20]",
+          "timestamp": "2026-03-29T19:12:04.756Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/routes/issues.ts",
+            "limit": 45,
+            "offset": 1
+          },
+          "timestamp": "2026-03-29T19:12:09.315Z"
+        },
+        {
+          "type": "user",
+          "text": "1\timport { Router, type Request, type Response } from \"express\";\n2\timport multer from \"multer\";\n3\timport type { Db } from \"@paperclipai/db\";\n4\timport {\n5\t  addIssueCommentSchema,\n6\t  createIssueAttachmentMetadataSchema,\n7\t  createIssueWorkProductSchema,\n8\t  createIssueLabelSchema,\n9\t  checkoutIssueSchema,\n10\t  createIssueSchema,\n11\t  linkIssueApprovalSchema,\n12\t  issueDocumentKeySchema,\n13\t  updateIssueWorkProductSchema,\n14\t  upsertIssueDocumentSchema,\n15\t  updateIssueSchema,\n16\t} from \"@paperclipai/shared\";\n17\timport type { StorageService } from \"../storage/types.js\";\n18\timport { validate } from \"../middleware/validate.js\";\n19\timport {\n20\t  accessService,\n21\t  agentService,\n22\t  executionWorkspaceService,\n23\t  goalService,\n24\t  heartbeatService,\n25\t  issueApprovalService,\n26\t  issueService,\n27\t  documentService,\n28\t  logActivity,\n29\t  projectService,\n30\t  routineService,\n31\t  workProductService,\n32\t} from \"../services/index.js\";\n33\timport { logger } from \"../middleware/logger.js\";\n34\timport { forbidden, HttpError, unauthorized } from \"../errors.js\";\n35\timport { assertCompanyAccess, getActorInfo } from \"./authz.js\";\n36\timport { shouldWakeAssigneeOnCheckout } from \"./issues-checkout-wakeup.js\";\n37\timport { isAllowedContentType, MAX_ATTACHMENT_BYTES } from \"../attachment-types.js\";\n38\timport { queueIssueAssignmentWakeup } from \"../services/issue-assignment-wakeup.js\";\n39\t\n40\tconst MAX_ISSUE_COMMENT_LIMIT = 500;\n41\t\n42\texport function issueRoutes(db: Db, storage: StorageService) {\n43\t  const router = Router();\n44\t  const svc = issueService(db);\n45\t  const access = accessService(db);",
+          "timestamp": "2026-03-29T19:12:09.328Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "glob": "app.ts",
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src",
+            "pattern": "error.*handler|app\\.use.*err|catch.*error"
+          },
+          "timestamp": "2026-03-29T19:12:18.963Z"
+        },
+        {
+          "type": "user",
+          "text": "server/src/app.ts:287:  app.use(errorHandler);",
+          "timestamp": "2026-03-29T19:12:18.991Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "glob": "*.ts",
+            "output_mode": "files_with_matches",
+            "path": "/Users/abhinavpatel/Sites/os/server/src",
+            "pattern": "errorHandler"
+          },
+          "timestamp": "2026-03-29T19:12:22.644Z"
+        },
+        {
+          "type": "user",
+          "text": "Found 20 files\nserver/src/app.ts\nserver/src/__tests__/routines-routes.test.ts\nserver/src/__tests__/routines-e2e.test.ts\nserver/src/__tests__/openclaw-invite-prompt-route.test.ts\nserver/src/__tests__/issues-goal-context-routes.test.ts\nserver/src/__tests__/issue-comment-reopen-routes.test.ts\nserver/src/__tests__/instance-settings-routes.test.ts\nserver/src/__tests__/costs-service.test.ts\nserver/src/__tests__/company-skills-routes.test.ts\nserver/src/__tests__/company-portability-routes.test.ts\nserver/src/__tests__/company-branding-route.test.ts\nserver/src/__tests__/cli-auth-routes.test.ts\nserver/src/__tests__/approval-routes-idempotency.test.ts\nserver/src/__tests__/agent-skills-routes.test.ts\nserver/src/__tests__/agent-permissions-routes.test.ts\nserver/src/__tests__/agent-instructions-routes.test.ts\nserver/src/__tests__/activity-routes.test.ts\nserver/src/middleware/index.ts\nserver/src/middleware/error-handler.ts\nserver/src/__tests__/error-handler.test.ts",
+          "timestamp": "2026-03-29T19:12:22.702Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/middleware/error-handler.ts"
+          },
+          "timestamp": "2026-03-29T19:12:25.706Z"
+        },
+        {
+          "type": "user",
+          "text": "1\timport type { Request, Response, NextFunction } from \"express\";\n2\timport { ZodError } from \"zod\";\n3\timport { HttpError } from \"../errors.js\";\n4\t\n5\texport interface ErrorContext {\n6\t  error: { message: string; stack?: string; name?: string; details?: unknown; raw?: unknown };\n7\t  method: string;\n8\t  url: string;\n9\t  reqBody?: unknown;\n10\t  reqParams?: unknown;\n11\t  reqQuery?: unknown;\n12\t}\n13\t\n14\tfunction attachErrorContext(\n15\t  req: Request,\n16\t  res: Response,\n17\t  payload: ErrorContext[\"error\"],\n18\t  rawError?: Error,\n19\t) {\n20\t  (res as any).__errorContext = {\n21\t    error: payload,\n22\t    method: req.method,\n23\t    url: req.originalUrl,\n24\t    reqBody: req.body,\n25\t    reqParams: req.params,\n26\t    reqQuery: req.query,\n27\t  } satisfies ErrorContext;\n28\t  if (rawError) {\n29\t    (res as any).err = rawError;\n30\t  }\n31\t}\n32\t\n33\texport function errorHandler(\n34\t  err: unknown,\n35\t  req: Request,\n36\t  res: Response,\n37\t  _next: NextFunction,\n38\t) {\n39\t  if (err instanceof HttpError) {\n40\t    if (err.status >= 500) {\n41\t      attachErrorContext(\n42\t        req,\n43\t        res,\n44\t        { message: err.message, stack: err.stack, name: err.name, details: err.details },\n45\t        err,\n46\t      );\n47\t    }\n48\t    res.status(err.status).json({\n49\t      error: err.message,\n50\t      ...(err.details ? { details: err.details } : {}),\n51\t    });\n52\t    return;\n53\t  }\n54\t\n55\t  if (err instanceof ZodError) {\n56\t    res.status(400).json({ error: \"Validation error\", details: err.errors });\n57\t    return;\n58\t  }\n59\t\n60\t  const rootError = err instanceof Error ? err : new Error(String(err));\n61\t  attachErrorContext(\n62\t    req,\n63\t    res,\n64\t    err instanceof Error\n65\t      ? { message: err.message, stack: err.stack, name: err.name }\n66\t      : { message: String(err), raw: err, stack: rootError.stack, name: rootError.name },\n67\t    rootError,\n68\t  );\n69\t\n70\t  res.status(500).json({ error: \"Internal server error\" });\n71\t}\n72\t",
+          "timestamp": "2026-03-29T19:12:25.715Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/skills/paperclip/SKILL.md",
+            "limit": 20,
+            "offset": 85
+          },
+          "timestamp": "2026-03-29T19:12:57.726Z"
+        },
+        {
+          "type": "user",
+          "text": "85\t\n86\tStatus values: `backlog`, `todo`, `in_progress`, `in_review`, `done`, `blocked`, `cancelled`. Priority values: `critical`, `high`, `medium`, `low`. Other updatable fields: `title`, `description`, `priority`, `assigneeAgentId`, `projectId`, `goalId`, `parentId`, `billingCode`.\n87\t\n88\t**Step 9 — Delegate if needed.** Create subtasks with `POST /api/companies/{companyId}/issues`. Always set `parentId` and `goalId`. Set `billingCode` for cross-team work.\n89\t\n90\t## Project Setup Workflow (CEO/Manager Common Path)\n91\t\n92\tWhen asked to set up a new project with workspace config (local folder and/or GitHub repo), use:\n93\t\n94\t1. `POST /api/companies/{companyId}/projects` with project fields.\n95\t2. Optionally include `workspace` in that same create call, or call `POST /api/projects/{projectId}/workspaces` right after create.\n96\t\n97\tWorkspace rules:\n98\t\n99\t- Provide at least one of `cwd` (local folder) or `repoUrl` (remote repo).\n100\t- For repo-only setup, omit `cwd` and provide `repoUrl`.\n101\t- Include both `cwd` + `repoUrl` when local and remote references should both be tracked.\n102\t\n103\t## OpenClaw Invite Workflow (CEO)\n104\t",
+          "timestamp": "2026-03-29T19:12:59.476Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Let me look at existing tests to understand the test pattern, then write a proper test and any needed fix.",
+          "timestamp": "2026-03-29T19:13:09.471Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/__tests__/issues-service.test.ts",
+            "limit": 100
+          },
+          "timestamp": "2026-03-29T19:13:10.322Z"
+        },
+        {
+          "type": "user",
+          "text": "1\timport { randomUUID } from \"node:crypto\";\n2\timport { afterAll, afterEach, beforeAll, describe, expect, it } from \"vitest\";\n3\timport {\n4\t  activityLog,\n5\t  agents,\n6\t  companies,\n7\t  createDb,\n8\t  issueComments,\n9\t  issueInboxArchives,\n10\t  issues,\n11\t} from \"@paperclipai/db\";\n12\timport {\n13\t  getEmbeddedPostgresTestSupport,\n14\t  startEmbeddedPostgresTestDatabase,\n15\t} from \"./helpers/embedded-postgres.js\";\n16\timport { issueService } from \"../services/issues.ts\";\n17\t\n18\tconst embeddedPostgresSupport = await getEmbeddedPostgresTestSupport();\n19\tconst describeEmbeddedPostgres = embeddedPostgresSupport.supported ? describe : describe.skip;\n20\t\n21\tif (!embeddedPostgresSupport.supported) {\n22\t  console.warn(\n23\t    `Skipping embedded Postgres issue service tests on this host: ${embeddedPostgresSupport.reason ?? \"unsupported environment\"}`,\n24\t  );\n25\t}\n26\t\n27\tdescribeEmbeddedPostgres(\"issueService.list participantAgentId\", () => {\n28\t  let db!: ReturnType<typeof createDb>;\n29\t  let svc!: ReturnType<typeof issueService>;\n30\t  let tempDb: Awaited<ReturnType<typeof startEmbeddedPostgresTestDatabase>> | null = null;\n31\t\n32\t  beforeAll(async () => {\n33\t    tempDb = await startEmbeddedPostgresTestDatabase(\"paperclip-issues-service-\");\n34\t    db = createDb(tempDb.connectionString);\n35\t    svc = issueService(db);\n36\t  }, 20_000);\n37\t\n38\t  afterEach(async () => {\n39\t    await db.delete(issueComments);\n40\t    await db.delete(issueInboxArchives);\n41\t    await db.delete(activityLog);\n42\t    await db.delete(issues);\n43\t    await db.delete(agents);\n44\t    await db.delete(companies);\n45\t  });\n46\t\n47\t  afterAll(async () => {\n48\t    await tempDb?.cleanup();\n49\t  });\n50\t\n51\t  it(\"returns issues an agent participated in across the supported signals\", async () => {\n52\t    const companyId = randomUUID();\n53\t    const agentId = randomUUID();\n54\t    const otherAgentId = randomUUID();\n55\t\n56\t    await db.insert(companies).values({\n57\t      id: companyId,\n58\t      name: \"Paperclip\",\n59\t      issuePrefix: `T${companyId.replace(/-/g, \"\").slice(0, 6).toUpperCase()}`,\n60\t      requireBoardApprovalForNewAgents: false,\n61\t    });\n62\t\n63\t    await db.insert(agents).values([\n64\t      {\n65\t        id: agentId,\n66\t        companyId,\n67\t        name: \"CodexCoder\",\n68\t        role: \"engineer\",\n69\t        status: \"active\",\n70\t        adapterType: \"codex_local\",\n71\t        adapterConfig: {},\n72\t        runtimeConfig: {},\n73\t        permissions: {},\n74\t      },\n75\t      {\n76\t        id: otherAgentId,\n77\t        companyId,\n78\t        name: \"OtherAgent\",\n79\t        role: \"engineer\",\n80\t        status: \"active\",\n81\t        adapterType: \"codex_local\",\n82\t        adapterConfig: {},\n83\t        runtimeConfig: {},\n84\t        permissions: {},\n85\t      },\n86\t    ]);\n87\t\n88\t    const assignedIssueId = randomUUID();\n89\t    const createdIssueId = randomUUID();\n90\t    const commentedIssueId = randomUUID();\n91\t    const activityIssueId = randomUUID();\n92\t    const excludedIssueId = randomUUID();\n93\t\n94\t    await db.insert(issues).values([\n95\t      {\n96\t        id: assignedIssueId,\n97\t        companyId,\n98\t        title: \"Assigned issue\",\n99\t        status: \"todo\",\n100\t        priority: \"medium\",",
+          "timestamp": "2026-03-29T19:13:10.341Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Good, I understand the test pattern. Now let me write a test and also verify the actual fix needed. Let me look at one more thing — the PATCH handler to compare how it handles `parentId`.",
+          "timestamp": "2026-03-29T19:13:15.747Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "limit": 110,
+            "offset": 963
+          },
+          "timestamp": "2026-03-29T19:13:16.380Z"
+        },
+        {
+          "type": "user",
+          "text": "963\t    update: async (id: string, data: Partial<typeof issues.$inferInsert> & { labelIds?: string[] }) => {\n964\t      const existing = await db\n965\t        .select()\n966\t        .from(issues)\n967\t        .where(eq(issues.id, id))\n968\t        .then((rows) => rows[0] ?? null);\n969\t      if (!existing) return null;\n970\t\n971\t      const { labelIds: nextLabelIds, ...issueData } = data;\n972\t      const isolatedWorkspacesEnabled = (await instanceSettings.getExperimental()).enableIsolatedWorkspaces;\n973\t      if (!isolatedWorkspacesEnabled) {\n974\t        delete issueData.executionWorkspaceId;\n975\t        delete issueData.executionWorkspacePreference;\n976\t        delete issueData.executionWorkspaceSettings;\n977\t      }\n978\t\n979\t      if (issueData.status) {\n980\t        assertTransition(existing.status, issueData.status);\n981\t      }\n982\t\n983\t      const patch: Partial<typeof issues.$inferInsert> = {\n984\t        ...issueData,\n985\t        updatedAt: new Date(),\n986\t      };\n987\t\n988\t      const nextAssigneeAgentId =\n989\t        issueData.assigneeAgentId !== undefined ? issueData.assigneeAgentId : existing.assigneeAgentId;\n990\t      const nextAssigneeUserId =\n991\t        issueData.assigneeUserId !== undefined ? issueData.assigneeUserId : existing.assigneeUserId;\n992\t\n993\t      if (nextAssigneeAgentId && nextAssigneeUserId) {\n994\t        throw unprocessable(\"Issue can only have one assignee\");\n995\t      }\n996\t      if (patch.status === \"in_progress\" && !nextAssigneeAgentId && !nextAssigneeUserId) {\n997\t        throw unprocessable(\"in_progress issues require an assignee\");\n998\t      }\n999\t      if (issueData.assigneeAgentId) {\n1000\t        await assertAssignableAgent(existing.companyId, issueData.assigneeAgentId);\n1001\t      }\n1002\t      if (issueData.assigneeUserId) {\n1003\t        await assertAssignableUser(existing.companyId, issueData.assigneeUserId);\n1004\t      }\n1005\t      const nextProjectId = issueData.projectId !== undefined ? issueData.projectId : existing.projectId;\n1006\t      const nextProjectWorkspaceId =\n1007\t        issueData.projectWorkspaceId !== undefined ? issueData.projectWorkspaceId : existing.projectWorkspaceId;\n1008\t      const nextExecutionWorkspaceId =\n1009\t        issueData.executionWorkspaceId !== undefined ? issueData.executionWorkspaceId : existing.executionWorkspaceId;\n1010\t      if (nextProjectWorkspaceId) {\n1011\t        await assertValidProjectWorkspace(existing.companyId, nextProjectId, nextProjectWorkspaceId);\n1012\t      }\n1013\t      if (nextExecutionWorkspaceId) {\n1014\t        await assertValidExecutionWorkspace(existing.companyId, nextProjectId, nextExecutionWorkspaceId);\n1015\t      }\n1016\t\n1017\t      applyStatusSideEffects(issueData.status, patch);\n1018\t      if (issueData.status && issueData.status !== \"done\") {\n1019\t        patch.completedAt = null;\n1020\t      }\n1021\t      if (issueData.status && issueData.status !== \"cancelled\") {\n1022\t        patch.cancelledAt = null;\n1023\t      }\n1024\t      if (issueData.status && issueData.status !== \"in_progress\") {\n1025\t        patch.checkoutRunId = null;\n1026\t      }\n1027\t      if (\n1028\t        (issueData.assigneeAgentId !== undefined && issueData.assigneeAgentId !== existing.assigneeAgentId) ||\n1029\t        (issueData.assigneeUserId !== undefined && issueData.assigneeUserId !== existing.assigneeUserId)\n1030\t      ) {\n1031\t        patch.checkoutRunId = null;\n1032\t      }\n1033\t\n1034\t      return db.transaction(async (tx) => {\n1035\t        const defaultCompanyGoal = await getDefaultCompanyGoal(tx, existing.companyId);\n1036\t        const [currentProjectGoalId, nextProjectGoalId] = await Promise.all([\n1037\t          getProjectDefaultGoalId(tx, existing.companyId, existing.projectId),\n1038\t          getProjectDefaultGoalId(\n1039\t            tx,\n1040\t            existing.companyId,\n1041\t            issueData.projectId !== undefined ? issueData.projectId : existing.projectId,\n1042\t          ),\n1043\t        ]);\n1044\t        patch.goalId = resolveNextIssueGoalId({\n1045\t          currentProjectId: existing.projectId,\n1046\t          currentGoalId: existing.goalId,\n1047\t          currentProjectGoalId,\n1048\t          projectId: issueData.projectId,\n1049\t          goalId: issueData.goalId,\n1050\t          projectGoalId: nextProjectGoalId,\n1051\t          defaultGoalId: defaultCompanyGoal?.id ?? null,\n1052\t        });\n1053\t        const updated = await tx\n1054\t          .update(issues)\n1055\t          .set(patch)\n1056\t          .where(eq(issues.id, id))\n1057\t          .returning()\n1058\t          .then((rows) => rows[0] ?? null);\n1059\t        if (!updated) return null;\n1060\t        if (nextLabelIds !== undefined) {\n1061\t          await syncIssueLabels(updated.id, existing.companyId, nextLabelIds, tx);\n1062\t        }\n1063\t        const [enriched] = await withIssueLabels(tx, [updated]);\n1064\t        return enriched;\n1065\t      });\n1066\t    },\n1067\t\n1068\t    remove: (id: string) =>\n1069\t      db.transaction(async (tx) => {\n1070\t        const attachmentAssetIds = await tx\n1071\t          .select({ assetId: issueAttachments.assetId })\n1072\t          .from(issueAttachments)",
+          "timestamp": "2026-03-29T19:13:16.394Z"
+        },
+        {
+          "type": "assistant",
+          "text": "After tracing the full code path, I can see that `parentId` IS declared in the schema and flows through the service to the DB insert. The likely real issue is that when a parent issue doesn't exist, the FK constraint throws a cryptic 500 \"Internal server error\" instead of a clear error message — which feels like \"silently rejected\" to agents.\n\nThe fix needs:\n1. Add parent existence validation in the `create` method (clear error instead of FK crash)\n2. Add a test proving `parentId` works on create\n\nLet me create a branch and implement this.",
+          "timestamp": "2026-03-29T19:13:33.564Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Bash",
+          "input": {
+            "command": "git checkout -b fix/2064-parentid-on-create",
+            "description": "Create feature branch"
+          },
+          "timestamp": "2026-03-29T19:13:35.467Z"
+        },
+        {
+          "type": "user",
+          "text": "Switched to a new branch 'fix/2064-parentid-on-create'",
+          "timestamp": "2026-03-30T05:20:06.519Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Now let me read the relevant sections of the create method to write the fix.",
+          "timestamp": "2026-03-30T05:20:10.278Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Read",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "limit": 110,
+            "offset": 852
+          },
+          "timestamp": "2026-03-30T05:20:10.808Z"
+        },
+        {
+          "type": "user",
+          "text": "852\t    create: async (\n853\t      companyId: string,\n854\t      data: Omit<typeof issues.$inferInsert, \"companyId\"> & { labelIds?: string[] },\n855\t    ) => {\n856\t      const { labelIds: inputLabelIds, ...issueData } = data;\n857\t      const isolatedWorkspacesEnabled = (await instanceSettings.getExperimental()).enableIsolatedWorkspaces;\n858\t      if (!isolatedWorkspacesEnabled) {\n859\t        delete issueData.executionWorkspaceId;\n860\t        delete issueData.executionWorkspacePreference;\n861\t        delete issueData.executionWorkspaceSettings;\n862\t      }\n863\t      if (data.assigneeAgentId && data.assigneeUserId) {\n864\t        throw unprocessable(\"Issue can only have one assignee\");\n865\t      }\n866\t      if (data.assigneeAgentId) {\n867\t        await assertAssignableAgent(companyId, data.assigneeAgentId);\n868\t      }\n869\t      if (data.assigneeUserId) {\n870\t        await assertAssignableUser(companyId, data.assigneeUserId);\n871\t      }\n872\t      if (data.projectWorkspaceId) {\n873\t        await assertValidProjectWorkspace(companyId, data.projectId, data.projectWorkspaceId);\n874\t      }\n875\t      if (data.executionWorkspaceId) {\n876\t        await assertValidExecutionWorkspace(companyId, data.projectId, data.executionWorkspaceId);\n877\t      }\n878\t      if (data.status === \"in_progress\" && !data.assigneeAgentId && !data.assigneeUserId) {\n879\t        throw unprocessable(\"in_progress issues require an assignee\");\n880\t      }\n881\t      return db.transaction(async (tx) => {\n882\t        const defaultCompanyGoal = await getDefaultCompanyGoal(tx, companyId);\n883\t        const projectGoalId = await getProjectDefaultGoalId(tx, companyId, issueData.projectId);\n884\t        let executionWorkspaceSettings =\n885\t          (issueData.executionWorkspaceSettings as Record<string, unknown> | null | undefined) ?? null;\n886\t        if (executionWorkspaceSettings == null && issueData.projectId) {\n887\t          const project = await tx\n888\t            .select({ executionWorkspacePolicy: projects.executionWorkspacePolicy })\n889\t            .from(projects)\n890\t            .where(and(eq(projects.id, issueData.projectId), eq(projects.companyId, companyId)))\n891\t            .then((rows) => rows[0] ?? null);\n892\t          executionWorkspaceSettings =\n893\t            defaultIssueExecutionWorkspaceSettingsForProject(\n894\t              gateProjectExecutionWorkspacePolicy(\n895\t                parseProjectExecutionWorkspacePolicy(project?.executionWorkspacePolicy),\n896\t                isolatedWorkspacesEnabled,\n897\t              ),\n898\t            ) as Record<string, unknown> | null;\n899\t        }\n900\t        let projectWorkspaceId = issueData.projectWorkspaceId ?? null;\n901\t        if (!projectWorkspaceId && issueData.projectId) {\n902\t          const project = await tx\n903\t            .select({\n904\t              executionWorkspacePolicy: projects.executionWorkspacePolicy,\n905\t            })\n906\t            .from(projects)\n907\t            .where(and(eq(projects.id, issueData.projectId), eq(projects.companyId, companyId)))\n908\t            .then((rows) => rows[0] ?? null);\n909\t          const projectPolicy = parseProjectExecutionWorkspacePolicy(project?.executionWorkspacePolicy);\n910\t          projectWorkspaceId = projectPolicy?.defaultProjectWorkspaceId ?? null;\n911\t          if (!projectWorkspaceId) {\n912\t            projectWorkspaceId = await tx\n913\t              .select({ id: projectWorkspaces.id })\n914\t              .from(projectWorkspaces)\n915\t              .where(and(eq(projectWorkspaces.projectId, issueData.projectId), eq(projectWorkspaces.companyId, companyId)))\n916\t              .orderBy(desc(projectWorkspaces.isPrimary), asc(projectWorkspaces.createdAt), asc(projectWorkspaces.id))\n917\t              .then((rows) => rows[0]?.id ?? null);\n918\t          }\n919\t        }\n920\t        const [company] = await tx\n921\t          .update(companies)\n922\t          .set({ issueCounter: sql`${companies.issueCounter} + 1` })\n923\t          .where(eq(companies.id, companyId))\n924\t          .returning({ issueCounter: companies.issueCounter, issuePrefix: companies.issuePrefix });\n925\t\n926\t        const issueNumber = company.issueCounter;\n927\t        const identifier = `${company.issuePrefix}-${issueNumber}`;\n928\t\n929\t        const values = {\n930\t          ...issueData,\n931\t          originKind: issueData.originKind ?? \"manual\",\n932\t          goalId: resolveIssueGoalId({\n933\t            projectId: issueData.projectId,\n934\t            goalId: issueData.goalId,\n935\t            projectGoalId,\n936\t            defaultGoalId: defaultCompanyGoal?.id ?? null,\n937\t          }),\n938\t          ...(projectWorkspaceId ? { projectWorkspaceId } : {}),\n939\t          ...(executionWorkspaceSettings ? { executionWorkspaceSettings } : {}),\n940\t          companyId,\n941\t          issueNumber,\n942\t          identifier,\n943\t        } as typeof issues.$inferInsert;\n944\t        if (values.status === \"in_progress\" && !values.startedAt) {\n945\t          values.startedAt = new Date();\n946\t        }\n947\t        if (values.status === \"done\") {\n948\t          values.completedAt = new Date();\n949\t        }\n950\t        if (values.status === \"cancelled\") {\n951\t          values.cancelledAt = new Date();\n952\t        }\n953\t\n954\t        const [issue] = await tx.insert(issues).values(values).returning();\n955\t        if (inputLabelIds) {\n956\t          await syncIssueLabels(issue.id, companyId, inputLabelIds, tx);\n957\t        }\n958\t        const [enriched] = await withIssueLabels(tx, [issue]);\n959\t        return enriched;\n960\t      });\n961\t    },",
+          "timestamp": "2026-03-30T05:20:10.819Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Now let me find the `unprocessable` error helper and check imports.",
+          "timestamp": "2026-03-30T05:20:19.876Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Grep",
+          "input": {
+            "-n": true,
+            "head_limit": 30,
+            "output_mode": "content",
+            "path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "pattern": "^import|unprocessable|notFound"
+          },
+          "timestamp": "2026-03-30T05:20:21.208Z"
+        },
+        {
+          "type": "user",
+          "text": "1:import { and, asc, desc, eq, inArray, isNull, ne, or, sql } from \"drizzle-orm\";\n2:import type { Db } from \"@paperclipai/db\";\n3:import {\n24:import { extractAgentMentionIds, extractProjectMentionIds } from \"@paperclipai/shared\";\n25:import { conflict, notFound, unprocessable } from \"../errors.js\";\n26:import {\n31:import { instanceSettingsService } from \"./instance-settings.js\";\n32:import { redactCurrentUserText } from \"../log-redaction.js\";\n33:import { resolveIssueGoalId, resolveNextIssueGoalId } from \"./issue-goal-fallback.js\";\n34:import { getDefaultCompanyGoal } from \"./goals.js\";\n459:    if (!assignee) throw notFound(\"Assignee agent not found\");\n461:      throw unprocessable(\"Assignee must belong to same company\");\n485:      throw notFound(\"Assignee user not found\");\n499:    if (!workspace) throw notFound(\"Project workspace not found\");\n500:    if (workspace.companyId !== companyId) throw unprocessable(\"Project workspace must belong to same company\");\n502:      throw unprocessable(\"Project workspace must belong to the selected project\");\n516:    if (!workspace) throw notFound(\"Execution workspace not found\");\n517:    if (workspace.companyId !== companyId) throw unprocessable(\"Execution workspace must belong to same company\");\n519:      throw unprocessable(\"Execution workspace must belong to the selected project\");\n530:      throw unprocessable(\"One or more labels are invalid for this company\");\n864:        throw unprocessable(\"Issue can only have one assignee\");\n879:        throw unprocessable(\"in_progress issues require an assignee\");\n994:        throw unprocessable(\"Issue can only have one assignee\");\n997:        throw unprocessable(\"in_progress issues require an assignee\");\n1108:      if (!issueCompany) throw notFound(\"Issue not found\");\n1160:      if (!current) throw notFound(\"Issue not found\");\n1242:      if (!current) throw notFound(\"Issue not found\");\n1455:      if (!issue) throw notFound(\"Issue not found\");\n1498:      if (!issue) throw notFound(\"Issue not found\");\n1506:        if (!comment) throw notFound(\"Issue comment not found\");\n\n[Showing results with pagination = limit: 30]",
+          "timestamp": "2026-03-30T05:20:21.231Z"
+        },
+        {
+          "type": "assistant",
+          "text": "Good. Now I'll add parent validation in the `create` method. The fix: validate that the parent issue exists and belongs to the same company before inserting.",
+          "timestamp": "2026-03-30T05:20:25.922Z"
+        },
+        {
+          "type": "tool_use",
+          "name": "Edit",
+          "input": {
+            "file_path": "/Users/abhinavpatel/Sites/os/server/src/services/issues.ts",
+            "new_string": "      if (data.status === \"in_progress\" && !data.assigneeAgentId && !data.assigneeUserId) {\n        throw unprocessable(\"in_progress issues require an assignee\");\n      }\n      if (issueData.parentId) {\n        const parent = await db\n          .select({ id: issues.id, companyId: issues.companyId })\n          .from(issues)\n          .where(eq(issues.id, issueData.parentId))\n          .then((rows) => rows[0] ?? null);\n        if (!parent) throw notFound(\"Parent issue not found\");\n        if (parent.companyId !== companyId) throw unprocessable(\"Parent issue must belong to the same company\");\n      }\n      return db.transaction(async (tx) => {",
+            "old_string": "      if (data.status === \"in_progress\" && !data.assigneeAgentId && !data.assigneeUserId) {\n        throw unprocessable(\"in_progress issues require an assignee\");\n      }\n      return db.transaction(async (tx) => {",
+            "replace_all": false
+          },
+          "timestamp": "2026-03-30T05:20:28.357Z"
+        }
+      ],
+      "total_additions": 121,
+      "total_deletions": 0,
+      "accepted_lines": 121,
+      "overriden_lines": 0
+    }
+  }
+}
